@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16投資タイプ診断 | 投資はじめてさんの性格診断</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- QRCode.js（誰でもその場でQRコードを読み取れるように生成） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#33a474',
+              purple: '#88619a',
+              blue: '#4298b4',
+              yellow: '#e4ae3a',
+              dark: '#2b303a',
+              light: '#f8fafc'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* カスタムアニメーションと16Personalities風ラジオボタンのスタイリング */
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* 7段階選択ボタンのアニメーションとサイズ調整 */
+    .likert-btn {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .likert-btn:hover {
+      transform: scale(1.12);
+    }
+    .likert-btn:active {
+      transform: scale(0.95);
+    }
+    .likert-btn.selected::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    /* 同意側（左・エメラルドグリーン） */
+    .btn-agree {
+      border: 2.5px solid #33a474;
+      background-color: transparent;
+    }
+    .btn-agree:hover, .btn-agree.selected {
+      background-color: #33a474;
+      box-shadow: 0 4px 12px rgba(51, 164, 116, 0.35);
+    }
+
+    /* 中立（中央・スレートグレー） */
+    .btn-neutral {
+      border: 2.5px solid #94a3b8;
+      background-color: transparent;
+    }
+    .btn-neutral:hover, .btn-neutral.selected {
+      background-color: #94a3b8;
+      box-shadow: 0 4px 12px rgba(148, 163, 184, 0.35);
+    }
+
+    /* 同意しない側（右・ロイヤルパープル） */
+    .btn-disagree {
+      border: 2.5px solid #88619a;
+      background-color: transparent;
+    }
+    .btn-disagree:hover, .btn-disagree.selected {
+      background-color: #88619a;
+      box-shadow: 0 4px 12px rgba(136, 97, 154, 0.35);
+    }
+
+    /* フェードインアニメーション */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease-out forwards;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ヘッダーナビゲーション -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#33a474] via-[#4298b4] to-[#88619a] flex items-center justify-center text-white font-bold shadow-sm group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-chart-pie text-lg"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-800">InvestType <span class="text-[#33a474]">16</span></span>
+          <span class="hidden sm:inline-block text-xs text-slate-400 ml-2 font-medium">投資はじめてさんの性格診断</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAllTypesModal()" class="px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-grid-2 text-[#4298b4]"></i>
+          <span>16タイプ一覧</span>
+        </button>
+        <button onclick="startQuiz()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-[#33a474] hover:bg-[#2a8a61] shadow-sm transition-all active:scale-95">
+          診断する
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="flex-grow flex flex-col">
+
+    <!-- ==================== 1. ランディング（トップ）画面 ==================== -->
+    <section id="view-home" class="flex-grow flex flex-col justify-center">
+      <!-- ヒーローセクション -->
+      <div class="relative overflow-hidden bg-gradient-to-b from-white via-teal-50/40 to-slate-50 pt-10 pb-16 sm:pt-16 sm:pb-24 px-4">
+        <!-- 装飾背景ブロブ -->
+        <div class="absolute top-0 left-1/4 w-72 h-72 bg-[#33a474]/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-[#88619a]/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto text-center animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-slate-600 mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#33a474] animate-pulse"></span>
+            登録不要・無料・スマホですぐ使える！全16問の投資タイプ診断
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+            あなたに向いてる<br class="sm:hidden"><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#33a474] via-[#4298b4] to-[#88619a]">投資はこれ！</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+            「投資ってむずかしそう…」「投資信託やポイント運用って何が違うの？」という方も大丈夫！普段の買い物や貯金のクセに関する16の質問に答えるだけで、<strong>あなたに一番向いてる投資方法</strong>をズバリ診断します。
+          </p>
+
+          <!-- 誰でもすぐ使える安心バッジ -->
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-bold text-slate-600 mb-8">
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-sm"><i class="fa-solid fa-check text-[#33a474] mr-1.5"></i>ログイン・登録なし</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-sm"><i class="fa-solid fa-check text-[#33a474] mr-1.5"></i>専門用語ゼロ</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-sm"><i class="fa-solid fa-check text-[#33a474] mr-1.5"></i>友だちにそのままシェアOK</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#33a474] hover:bg-[#2a8a61] text-white font-extrabold text-lg shadow-lg shadow-teal-600/20 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3">
+              <span>無料で診断をはじめる</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button onclick="openAllTypesModal()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-base border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-compass text-[#4298b4]"></i>
+              <span>16タイプ図鑑を見る</span>
+            </button>
+            <button onclick="shareSite()" class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-share-nodes text-[#88619a]"></i>
+              <span>サイトをシェア</span>
+            </button>
+            <button onclick="openQrModal('site')" class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-qrcode text-[#e4ae3a]"></i>
+              <span>QRコード表示</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4つの診断軸解説カード -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 -mt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- 軸1: S vs D -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-[#33a474] font-extrabold text-xs">ポイント 01｜攻めか守りか</span>
+              <span class="font-black text-slate-300 text-lg">S / D</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1.5">イケイケ挑戦 vs コツコツ安心</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              ドキドキしても大きく増やすチャンスを狙う <strong class="text-[#33a474]">イケイケ挑戦派 (S)</strong> か、減りにくさを一番大切にする <strong class="text-slate-700">コツコツ安心派 (D)</strong> か。
+            </p>
+          </div>
+
+          <!-- 軸2: A vs I -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-[#e4ae3a] font-extrabold text-xs">ポイント 02｜選び方のクセ</span>
+              <span class="font-black text-slate-300 text-lg">A / I</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1.5">じっくり下調べ vs ピンとくる直感</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              数字や口コミ・比較データをしっかり調べる <strong class="text-[#e4ae3a]">じっくり下調べ派 (A)</strong> か、「これ好き！流行りそう！」という感覚を信じる <strong class="text-slate-700">直感派 (I)</strong> か。
+            </p>
+          </div>
+
+          <!-- 軸3: L vs T -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-[#4298b4] font-extrabold text-xs">ポイント 03｜待つ時間</span>
+              <span class="font-black text-slate-300 text-lg">L / T</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1.5">のんびり長期 vs サクッと短期</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              数年単位でほったらかして気長に待つ <strong class="text-[#4298b4]">のんびり長期派 (L)</strong> か、こまめに様子を見て早めに結果を出したい <strong class="text-slate-700">サクッと短期派 (T)</strong> か。
+            </p>
+          </div>
+
+          <!-- 軸4: G vs O -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-[#88619a] font-extrabold text-xs">ポイント 04｜進め方</span>
+              <span class="font-black text-slate-300 text-lg">G / O</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1.5">みんなで相談 vs マイペース独学</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              友達やSNSの評判・プロのおすすめを参考にする <strong class="text-[#88619a]">みんなで相談派 (G)</strong> か、自分のペースで静かに決めたい <strong class="text-slate-700">マイペース独学派 (O)</strong> か。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 質問画面 ==================== -->
+    <section id="view-quiz" class="hidden flex-grow py-8 sm:py-12 px-4">
+      <div class="max-w-3xl mx-auto">
+        <!-- プログレスバー＆ステップ表示 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm mb-6">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
+            <span id="quiz-step-label">質問 1 / 16</span>
+            <span id="quiz-percent-label" class="text-[#33a474]">0% 完了</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#33a474] to-[#4298b4] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 質問カード -->
+        <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-md animate-fade-up">
+          <div class="text-center mb-8 sm:mb-10">
+            <span id="question-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500 mb-4">
+              Q1
+            </span>
+            <h2 id="question-text" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+              質問文がここに表示されます
+            </h2>
+          </div>
+
+          <!-- 7段階選択ボタン（16Personalitiesスタイル） -->
+          <div class="max-w-xl mx-auto">
+            <div class="flex items-center justify-between gap-1 sm:gap-3 my-4" id="likert-options">
+              <!-- JSで7つの丸ボタンを動的生成 -->
+            </div>
+
+            <!-- 両端のラベル -->
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mt-3 px-1">
+              <span class="text-[#33a474]">そう思う</span>
+              <span class="text-slate-400 text-xs font-medium">どちらともいえない</span>
+              <span class="text-[#88619a]">そう思わない</span>
+            </div>
+          </div>
+
+          <!-- ナビゲーションボタン（戻る / 次へ・診断する） -->
+          <div class="flex items-center justify-between mt-10 pt-6 border-t border-slate-100">
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors flex items-center gap-2 disabled:opacity-30 disabled:pointer-events-none">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>前の質問へ</span>
+            </button>
+
+            <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-slate-800 hover:bg-slate-900 transition-all flex items-center gap-2 disabled:opacity-30 disabled:pointer-events-none">
+              <span id="btn-next-text">次の質問へ</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ヒントテキスト -->
+        <p class="text-center text-xs text-slate-400 mt-5">
+          ※ 投資の知識は必要ありません！普段のあなたの性格や買い物のクセを思い浮かべて選んでくださいね。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 診断結果画面 ==================== -->
+    <section id="view-result" class="hidden flex-grow py-8 sm:py-12 px-4">
+      <div class="max-w-4xl mx-auto animate-fade-up">
+
+        <!-- ★最上部：あなたに向いてる投資はこれ！（結論ファーストカード） -->
+        <div class="rounded-3xl bg-white border-2 border-[#33a474] shadow-xl overflow-hidden mb-8">
+          <div class="bg-[#33a474] text-white px-6 py-3 flex items-center justify-between">
+            <span class="font-black text-sm sm:text-base tracking-wide flex items-center gap-2">
+              <i class="fa-solid fa-star text-yellow-300"></i>
+              あなたに向いてる投資はこれ！
+            </span>
+            <span id="top-conclusion-code" class="text-xs font-extrabold bg-black/20 px-2.5 py-0.5 rounded-full">SALGタイプ</span>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-gradient-to-br from-teal-50/70 via-white to-sky-50/40">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-5">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-teal-200 shadow-sm flex items-center justify-center text-4xl sm:text-5xl shrink-0" id="top-conclusion-icon">
+                📈
+              </div>
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-extrabold text-xs mb-1.5">
+                  結論・いちばんおすすめの方法
+                </span>
+                <h2 id="top-conclusion-title" class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
+                  まずは「投資信託（つみたて投資）」から始めるのがいちばんおすすめです！
+                </h2>
+              </div>
+            </div>
+
+            <p id="top-conclusion-summary" class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6 bg-white/90 p-4 rounded-2xl border border-slate-200/70">
+              1つの商品を買うだけで世界中のたくさんの会社にまとめて投資できるため、投資がはじめての方でも値動きのハラハラを抑えながら、コツコツ育てやすい仕組みになっています。
+            </p>
+
+            <!-- 具体的な投資例＆理由（3つのポイント） -->
+            <div class="mb-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-lightbulb text-[#e4ae3a]"></i>
+                この投資方法が向いている理由・具体例
+              </h3>
+              <div id="top-conclusion-bullets" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                <!-- JSで3つの具体例カードを動的生成 -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ★代表的な投資方法の比較ガイド（誰でも一目でわかる表） -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md mb-8">
+          <div class="mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-[#4298b4] font-extrabold text-xs mb-1.5">
+              はじめてさん向け比較ガイド
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-table-list text-[#4298b4]"></i>
+              「投資信託」とほかの代表的な選択肢を比べてみよう
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              自分の性格や目的に合わせて、ほかの方法と比べると違いがスッキリわかります。
+            </p>
+          </div>
+
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-left border-collapse min-w-[560px]">
+              <thead>
+                <tr class="border-b-2 border-slate-200 text-xs font-extrabold text-slate-500 bg-slate-50">
+                  <th class="py-3 px-4 rounded-tl-xl">投資方法</th>
+                  <th class="py-3 px-4">特徴・向いている人</th>
+                  <th class="py-3 px-4 rounded-tr-xl">気をつけたいポイント</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                <tr id="compare-row-trust" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#33a474]"></span>
+                      投資信託
+                    </span>
+                    <span id="badge-row-trust" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-teal-100 text-teal-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">ほったらかしで広く分散したい人、はじめての人に◎（プロにおまかせ・月数百円〜OK）</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">すぐに大きく増えるものではなく、長い目でコツコツ育てるもの</td>
+                </tr>
+                <tr id="compare-row-dividend" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#4298b4]"></span>
+                      株主優待・高配当株
+                    </span>
+                    <span id="badge-row-dividend" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-sky-100 text-sky-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">買い物券や割引、お小遣い感覚の配当を楽しみたい人</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">会社ごとの業績や株価の動きをある程度見る必要がある</td>
+                </tr>
+                <tr id="compare-row-point" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#e4ae3a]"></span>
+                      ポイント運用
+                    </span>
+                    <span id="badge-row-point" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">現金を減らさず、まずは値動きの感覚に慣れたい人</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">使えるポイントの種類が限られたり、大きく増やすには限界がある</td>
+                </tr>
+                <tr id="compare-row-robo" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#88619a]"></span>
+                      ロボアド・テーマ投資
+                    </span>
+                    <span id="badge-row-robo" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-purple-100 text-purple-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">AIに全部まかせたい人、AIや環境など好きな分野を応援したい人</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">通常の投資信託より手数料が少し高めになる場合がある</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 結果メインヒーローカード（性格タイプ詳細＆バランスバー） -->
+        <div id="result-hero-card" class="rounded-3xl overflow-hidden bg-white border border-slate-200/90 shadow-lg mb-8">
+          <!-- カラーバナーヘッダー -->
+          <div id="result-banner" class="p-6 sm:p-10 text-white relative overflow-hidden bg-gradient-to-r from-[#33a474] to-[#2c8c63]">
+            <div class="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
+              <!-- タイプアイコン・絵文字バッジ -->
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 flex flex-col items-center justify-center shadow-inner shrink-0">
+                <span id="result-emoji" class="text-5xl sm:text-6xl mb-1 drop-shadow">🦁</span>
+                <span id="result-code-badge" class="text-xs font-black tracking-widest uppercase bg-black/20 px-2.5 py-0.5 rounded-full">SALO</span>
+              </div>
+
+              <!-- タイトル・キャッチコピー -->
+              <div class="flex-grow">
+                <div class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider mb-2" id="result-group-label">
+                  イケイケ・作戦家グループ
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-white/90 mb-1">あなたの投資性格タイプ</p>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-2">
+                  <span id="result-name">世界中の成長に乗る「王道つみたて投資」タイプ</span>
+                  <span class="block sm:inline text-white/90 font-extrabold text-xl sm:text-3xl sm:ml-2">(<span id="result-code">SALG</span>)</span>
+                </h1>
+                <p id="result-tagline" class="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+                  「しっかり調べた納得感があれば、大きなチャンスにも堂々とチャレンジできる！」
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4つの指標パーセンテージバー -->
+          <div class="p-6 sm:p-8 bg-white">
+            <h3 class="text-sm font-extrabold text-slate-400 uppercase tracking-wider mb-5 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-slate-500"></i>
+              あなたのお金の性格バランス
+            </h3>
+            <div id="result-bars-container" class="space-y-6">
+              <!-- JSで4本のバーを動的生成 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 具体的な実践ステップ：おすすめ投資方法の詳細 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-[#33a474] font-extrabold text-xs mb-2">
+                STEP BY STEP｜具体的なやり方
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-[#33a474]"></i>
+                具体的な始め方とおすすめプラン
+              </h2>
+            </div>
+            <p class="text-xs text-slate-500">少額から無理なく試せるステップ</p>
+          </div>
+
+          <!-- おすすめ投資方法カード一覧（JSで2個生成） -->
+          <div id="result-methods-container" class="space-y-4">
+            <!-- JSで動的生成 -->
+          </div>
+        </div>
+
+        <!-- 詳細解説グリッド -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <!-- 左2カラム：なぜ向いているのか＆向いていない投資方法 -->
+          <div class="md:col-span-2 space-y-6">
+            <!-- なぜこの投資方法が合うのか -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-4 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-teal-50 text-[#33a474] flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-user-check"></i>
+                </span>
+                なぜこの投資方法があなたに合うの？
+              </h2>
+              <p id="result-description" class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                解説文が入ります。
+              </p>
+            </div>
+
+            <!-- 向いているポイント vs 向いていない・避けたい投資方法 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- 向いている特徴 -->
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#33a474] mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-check"></i>
+                  この方法がうまくいく理由
+                </h3>
+                <ul id="result-strengths" class="space-y-2.5 text-sm text-slate-600">
+                  <!-- JSで生成 -->
+                </ul>
+              </div>
+
+              <!-- 向いていない・注意したい投資方法 -->
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#88619a] mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-ban"></i>
+                  向いていない・避けたい投資法
+                </h3>
+                <ul id="result-weaknesses" class="space-y-2.5 text-sm text-slate-600">
+                  <!-- JSで生成 -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右1カラム：キーワード＆今日からできる最初の一歩 -->
+          <div class="space-y-6">
+            <!-- 相性の良いキーワード -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+              <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-sky-50 text-[#4298b4] flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-tags"></i>
+                </span>
+                ぴったりのキーワード
+              </h3>
+              <div id="result-assets" class="flex flex-wrap gap-2 mb-4">
+                <!-- タグをJSで生成 -->
+              </div>
+              <p id="result-asset-note" class="text-xs text-slate-500 leading-relaxed">
+                解説が入ります。
+              </p>
+            </div>
+
+            <!-- 今日からできる最初の一歩 -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 rounded-3xl p-6 border border-amber-200/70 shadow-sm">
+              <h3 class="text-base font-extrabold text-amber-800 mb-2.5 flex items-center gap-2">
+                <i class="fa-solid fa-shoe-prints text-[#e4ae3a]"></i>
+                今日からできる最初の一歩
+              </h3>
+              <p id="result-advice" class="text-sm text-amber-950/80 leading-relaxed font-medium">
+                アドバイスが入ります。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- アクションボタン群（シェア・再診断・全タイプ閲覧） -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">友だちや家族にも教えてあげよう！</p>
+            <p class="text-xs text-slate-500">URLや診断結果をワンタップでシェアできます</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <button onclick="shareResult()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#33a474] hover:bg-[#2a8a61] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-95">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>友だちにシェア</span>
+            </button>
+            <button onclick="openQrModal('result')" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-95">
+              <i class="fa-solid fa-qrcode text-[#e4ae3a]"></i>
+              <span>QRコード</span>
+            </button>
+            <button onclick="copyResultToClipboard()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#4298b4] hover:bg-[#357f97] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-95">
+              <i class="fa-regular fa-copy"></i>
+              <span>結果をコピー</span>
+            </button>
+            <button onclick="startQuiz()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>もう一度診断</span>
+            </button>
+            <button onclick="openAllTypesModal()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-grid-2"></i>
+              <span>全16タイプ一覧</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. 全16タイプ一覧モーダル ==================== -->
+  <div id="modal-all-types" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <!-- モーダルヘッダー -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 shrink-0">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-grid-2 text-[#4298b4]"></i>
+            全16投資タイプ一覧（図鑑）
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">気になるタイプをタップすると、向いている投資方法の詳細を見られます</p>
+        </div>
+        <button onclick="closeAllTypesModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- モーダルコンテンツ（16タイプグリッド） -->
+      <div class="p-6 overflow-y-auto space-y-8" id="all-types-container">
+        <!-- JSで4グループ×4タイプを生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. QRコード共有モーダル ==================== -->
+  <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-fade-up">
+      <!-- モーダルヘッダー -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h2 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-qrcode text-[#33a474]"></i>
+          <span id="qr-modal-title">QRコードでみんなに共有</span>
+        </h2>
+        <button onclick="closeQrModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- QRコード表示エリア -->
+      <div class="p-6 sm:p-8 text-center">
+        <p id="qr-modal-subtitle" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+          スマホのカメラで読み取ると、すぐに「16投資タイプ診断」を開けます！
+        </p>
+
+        <!-- QRコード本体（白枠＋角丸） -->
+        <div class="inline-flex flex-col items-center justify-center p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-inner mb-5">
+          <div id="qrcode-canvas-container" class="flex items-center justify-center"></div>
+          <span class="mt-3 text-[11px] font-extrabold text-slate-400 tracking-wider">InvestType 16</span>
+        </div>
+
+        <!-- URL表示＆アクションボタン -->
+        <div class="text-left mb-2">
+          <label for="qr-url-input" class="block text-[11px] font-bold text-slate-500 mb-1">
+            公開したサイトのURL（書き換えるとQRコードも自動で変わります）
+          </label>
+          <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200/80 flex items-center justify-between gap-2">
+            <input id="qr-url-input" type="text" oninput="updateQrFromInput()" placeholder="https://example.com" class="bg-transparent text-xs text-slate-700 w-full focus:outline-none font-mono" value="">
+            <button onclick="copyQrUrl()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 transition-colors">
+              URLコピー
+            </button>
+          </div>
+          <p id="qr-preview-warning" class="hidden mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-relaxed">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+            現在はプレビュー画面（手元のみ）のURLになっています。スマホで開くには、このHTMLを <strong>Netlify Drop</strong> や <strong>GitHub Pages</strong> にアップロードして発行された「https://〜」のURLを上の欄に貼り付けてください！
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
+    </div>
+  </div>
+
+  <!-- トースト通知（コピー完了などのメッセージ表示用） -->
+  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold">
+      <i class="fa-solid fa-circle-check text-[#33a474]"></i>
+      <span id="toast-message">クリップボードにコピーしました！</span>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="bg-white border-t border-slate-200/80 py-6 px-4 text-center text-xs text-slate-400">
+    <p>&copy; 2026 InvestType 16 - 16投資タイプ診断. All rights reserved.</p>
+  </footer>
+
+  <!-- ==================== JavaScript ロジック ==================== -->
+  <script>
+    /**
+     * 1. 質問データ（全16問：投資未経験でも日常感覚で答えられる質問）
+     * axis:
+     *  - 'SD': positive('そう思う') -> S (イケイケ挑戦派), negative('そう思わない') -> D (コツコツ安心派)
+     *  - 'AI': positive('そう思う') -> A (じっくり下調べ派), negative('そう思わない') -> I (ピンとくる直感派)
+     *  - 'LT': positive('そう思う') -> L (のんびり長期派), negative('そう思わない') -> T (サクッと短期派)
+     *  - 'GO': positive('そう思う') -> G (みんなで相談・情報収集派), negative('そう思わない') -> O (マイペース独学派)
+     * direction:
+     *  -  1: 「そう思う」で左側のアルファベット（S, A, L, G）に加算
+     *  - -1: 「そう思う」で右側のアルファベット（D, I, T, O）に加算
+     */
+    const QUESTIONS = [
+      // --- 軸1: S (イケイケ挑戦派) vs D (コツコツ安心派) ---
+      {
+        id: 1,
+        axis: 'SD',
+        direction: 1,
+        text: 'くじ引きやゲームのガチャでは、「確実に小さな賞品がもらえる」よりも「ハズレもあるけど大当たりがある」方にワクワクする。'
+      },
+      {
+        id: 2,
+        axis: 'SD',
+        direction: -1,
+        text: 'お金を増やすなら、時間がかかっても「とにかく減りにくい安全な方法」が一番安心できる。'
+      },
+      {
+        id: 3,
+        axis: 'SD',
+        direction: 1,
+        text: '臨時収入や少し余裕のあるお金ができたら、貯金箱にしまっておくより、何か新しいことにチャレンジして増やしてみたい。'
+      },
+      {
+        id: 4,
+        axis: 'SD',
+        direction: -1,
+        text: 'もし預けたお金が一時的にでも少し減っていたら、夜も気になってソワソワしてしまうと思う。'
+      },
+
+      // --- 軸2: A (じっくり下調べ派) vs I (ピンとくる直感派) ---
+      {
+        id: 5,
+        axis: 'AI',
+        direction: 1,
+        text: 'ネットでお買い物をするときは、口コミの星の数やスペック表、他のお店との価格比較をしっかり調べてから買う。'
+      },
+      {
+        id: 6,
+        axis: 'AI',
+        direction: -1,
+        text: '細かい数字やデータを見るよりも、「このお店、これから流行りそう！」「この商品すごく素敵！」という直感や好き嫌いで選ぶことが多い。'
+      },
+      {
+        id: 7,
+        axis: 'AI',
+        direction: 1,
+        text: '旅行の計画を立てるときは、移動時間や予算、行き先の営業時間などを事前にきちんと調べておきたい。'
+      },
+      {
+        id: 8,
+        axis: 'AI',
+        direction: -1,
+        text: '会社を選ぶとしたら、難しい業績の数字よりも「自分が普段使っていて大好き！応援したい！」と思える会社を選びたい。'
+      },
+
+      // --- 軸3: L (のんびり長期派) vs T (サクッと短期派) ---
+      {
+        id: 9,
+        axis: 'LT',
+        direction: 1,
+        text: '一度「これにする！」と決めたら、あとは毎日気にせず、数年単位でのんびりほったらかしにしておきたい。'
+      },
+      {
+        id: 10,
+        axis: 'LT',
+        direction: -1,
+        text: '何年も先のゴールを待つよりも、数日〜数週間くらいで「おっ、ちょっと増えた！」とすぐに結果が見える方が楽しい。'
+      },
+      {
+        id: 11,
+        axis: 'LT',
+        direction: 1,
+        text: '毎月お給料日から自動で決まった金額が貯まっていく「先取り貯金」のような仕組みは自分に合っていると思う。'
+      },
+      {
+        id: 12,
+        axis: 'LT',
+        direction: -1,
+        text: 'スマホのアプリで毎日の変化をチェックしたり、「今がチャンス！」というタイミングで動くのが好きだ。'
+      },
+
+      // --- 軸4: G (みんなで相談・情報収集派) vs O (マイペース独学派) ---
+      {
+        id: 13,
+        axis: 'GO',
+        direction: 1,
+        text: 'YouTubeやSNSで話題になっているおすすめ情報や、みんなが選んでいる人気ランキングはついチェックしてしまう。'
+      },
+      {
+        id: 14,
+        axis: 'GO',
+        direction: -1,
+        text: '「今これが流行っているよ！」と周りが騒いでいてもあまり興味が湧かず、自分だけの基準で静かに決めたい。'
+      },
+      {
+        id: 15,
+        axis: 'GO',
+        direction: 1,
+        text: 'お金や節約・お得情報の話は、家族や友達と「あれ良かったよ！」と情報交換しながら進める方が楽しい。'
+      },
+      {
+        id: 16,
+        axis: 'GO',
+        direction: -1,
+        text: '他人の意見に流されるのが苦手で、自分がいくら貯めているかや何を選んだかはあまり人に話さないタイプだ。'
+      }
+    ];
+
+    /**
+     * 2. 全16投資タイプマスターデータ（向いている具体的な投資方法を中心に解説）
+     * 4つのグループに分類:
+     * - イケイケ・作戦家グループ (S + A): Emerald Teal (#33a474)
+     * - イケイケ・冒険家グループ (S + I): Royal Purple (#88619a)
+     * - コツコツ・設計士グループ (D + A): Ocean Blue (#4298b4)
+     * - コツコツ・見守りグループ (D + I): Amber Gold (#e4ae3a)
+     */
+    const TYPE_PROFILES = {
+      // ==================== S + A グループ（イケイケ・作戦家） ====================
+      'SALG': {
+        code: 'SALG',
+        name: '世界中の成長に乗る「王道つみたて投資」タイプ',
+        group: 'イケイケ・作戦家グループ',
+        color: '#33a474',
+        gradient: 'from-[#33a474] to-[#237a55]',
+        emoji: '🦁',
+        tagline: '「世界経済や人気テーマの成長データを味方につけて、大きく育てる王道チャレンジャー」',
+        topConclusion: {
+          icon: '📈',
+          title: 'まずは「投資信託（全世界・米国株のつみたて投資）」がいちばんおすすめ！',
+          summary: '1つの商品を買うだけで世界中のたくさんの成長企業にまとめて投資できるため、はじめての方でも値動きのハラハラを抑えながら、しっかり資産を育てやすい王道の仕組みです。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: 'プロにおまかせできる', text: '自分で何十社もの会社を調べたり毎日売買したりしなくても、専門家が自動で運用してくれます。' },
+            { label: '少額からスタートできる', text: '月1,000円〜数千円など、お小遣いや無理のない範囲から新NISAで始められます。' },
+            { label: '分散で安心感がある', text: '「世界中の株に広く投資するタイプ」なら、1社が調子を崩しても他でカバーできます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '全世界・米国株の「インデックスつみたて投資（投資信託）」',
+            what: '世界全体やアメリカを代表する何百もの成長企業に、まとめて少しずつお金を預けていく方法です。',
+            why: 'データで成長実績が証明されている王道の方法なので、納得感を持って大きく資産を育てるのが得意なあなたにぴったり！',
+            how: '新NISAの「つみたて投資枠」を使い、毎月決まった金額（月3,000円〜など）を自動引き落としで積み立てます。'
+          },
+          {
+            badge: 'プラスαで楽しむ',
+            title: 'AI・テクノロジーなど「成長テーマの投資信託」',
+            what: 'これから世の中を大きく変えそうな先端分野（AI・半導体・宇宙など）の企業パックにまとめて投資する方法です。',
+            why: 'ニュースやSNSから伸びる分野の情報をキャッチするのが上手なあなたの情報感度がそのまま活かせます。',
+            how: '王道のつみたてをメインにしつつ、余裕資金の1〜2割だけ好きなテーマのパックを買い足してみましょう。'
+          }
+        ],
+        description: '新しいことに前向きに挑戦できる行動力と、データや評判をしっかり調べる冷静さを兼ね備えているため、一番王道かつリターンも狙える「成長市場への長期つみたて投資」がバツグンに向いています。\n\n一時的に値段が下がる時期があっても、「過去の歴史を見れば長い目では右肩上がり」とデータで理解できるため、途中で慌ててやめてしまう失敗が起きにくいのが最大の強みです。',
+        strengths: [
+          '実績データに納得して始められるので、多少の値下がりでもどっしり続けられる',
+          '新NISAなどの有利な制度を上手に調べてフル活用できる',
+          '「時間」を味方につけてコツコツ大きく増やすスタイルと相性が良い'
+        ],
+        weaknesses: [
+          '毎日チャートを見て売り買いする「デイトレード（短期売買）」は時間と神経を使いすぎて不向き',
+          '一つの会社の株だけに全財産をつぎ込む「一点集中投資」はリスクが高すぎるので避けましょう'
+        ],
+        assets: ['新NISA つみたて投資枠', '全世界株式・S&P500の積立', '成長テーマの投資信託'],
+        assetNote: '「毎月自動で積み立てる仕組み」を一度作ってしまえば、あとは普段の生活を楽しむだけでOKです。',
+        advice: 'まずはネット証券で新NISA口座を作り、「全世界株式」または「米国株式（S&P500）」の毎月自動積立を少額から設定してみましょう！'
+      },
+      'SALO': {
+        code: 'SALO',
+        name: '実力派企業をじっくり育てる「お宝発掘・個別株投資」タイプ',
+        group: 'イケイケ・作戦家グループ',
+        color: '#33a474',
+        gradient: 'from-[#33a474] to-[#237a55]',
+        emoji: '🦅',
+        tagline: '「流行りに流されず、自分の目で調べた『本当にお得な実力派企業』を長く応援する」',
+        topConclusion: {
+          icon: '🏢',
+          title: '「投資信託」を土台にしつつ、「1株からの個別株投資」がおすすめ！',
+          summary: 'まずは投資信託で世界中の企業に広く分散しつつ、自分でしっかり調べて「この会社は実力がある！」と納得した企業の株を1株ずつ買い集めるスタイルが最高にハマります。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: '投資信託で安心の土台', text: '資産の半分は「全世界株式の投資信託」にまかせておくことで、気持ちに余裕が持てます。' },
+            { label: '1株（数千円）から買える', text: '今はネット証券の「1株投資（ミニ株）」を使えば、数千円から有名企業の株主になれます。' },
+            { label: '調べる楽しさが活きる', text: '流行りに流されず自分の目で選んだ会社が成長する喜びをじっくり味わえます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '割安な実力派企業をねらう「中長期の個別株投資」',
+            what: '世間ではまだあまり注目されていないけれど、業績が良くて将来伸びそうな会社の株をじっくり持つ方法です。',
+            why: '「みんなが買っているから」では動かず、自分で徹底的に調べて納得したものだけを信じて持ち続けられる芯の強さがあるからです。',
+            how: '最初は通常の100株単位ではなく、数千円で買える「1株投資（単元未満株）」から少しずつ買い集めるのが安全です。'
+          },
+          {
+            badge: 'ベース作りに',
+            title: '土台としての「つみたて投資」との組み合わせ',
+            what: '資産の半分は王道の自動積立にまかせ、残りの半分で自分の好きな会社を探して投資する「コア・サテライト戦略」です。',
+            why: '自分の研究を楽しみたい気持ちと、しっかり資産を増やす安心感の両方をバランスよく叶えられます。',
+            how: '毎月自動で積立をしつつ、ボーナスや余裕があるときに「これぞ！」という会社の株を1株ずつ買い足します。'
+          }
+        ],
+        description: '周囲のウワサやランキングに惑わされず、自分なりの基準でじっくり調べる研究熱心さがあるため、自分で選んだ会社の株を数年単位で育てる「個別株の中長期投資」に向いています。\n\n世間が弱気になって株価が安くなっているときでも、「この会社の本来の実力ならお買い得だ」と冷静に判断できるため、大きく花開くチャンスを掴みやすいタイプです。',
+        strengths: [
+          '周りの空気やSNSの煽りに流されず、自分の判断軸を貫ける',
+          '業績やサービス内容を調べること自体をゲームのように楽しめる',
+          '一度「これだ」と決めた株を何年も気長に持ち続けられる'
+        ],
+        weaknesses: [
+          '誰かのおすすめ銘柄をそのまま買う「イナゴ投資（流行り乗り）」は納得感がなく失敗しやすい',
+          '毎日細かく売買を繰り返す短期取引は、せっかくの分析力が活かせません'
+        ],
+        assets: ['1株から買えるミニ株（単元未満株）', '中長期の個別株投資', '新NISA 成長投資枠'],
+        assetNote: 'まずは1株（数百円〜数千円）から買えるサービスを使うと、複数の実力派企業に気軽に分散投資できます。',
+        advice: '普段使っているサービスや気になった会社を3つ書き出し、スマホアプリで株価や業績を覗いてみることから始めましょう！'
+      },
+      'SATG': {
+        code: 'SATG',
+        name: '波に乗ってコツコツ稼ぐ「トレンド・短期売買」タイプ',
+        group: 'イケイケ・作戦家グループ',
+        color: '#33a474',
+        gradient: 'from-[#33a474] to-[#237a55]',
+        emoji: '⚡',
+        tagline: '「世の中のニュースと数字の変化にパッと反応し、短いサイクルでチャンスを掴む」',
+        topConclusion: {
+          icon: '⚡',
+          title: 'まずは「ポイント運用」＆「1株からのミニ株投資」がいちばんおすすめ！',
+          summary: '何年もじっと待つよりも、世の中のニュースや値動きを見て早めに結果を出したいタイプなので、まずは現金が減らないポイント運用や1万円以内のミニ株から始めるのがベストです。',
+          highlightRow: 'point',
+          bullets: [
+            { label: 'ポイント運用で練習', text: 'PayPayや楽天などのポイント運用なら、現金を減らす心配なく値動きのタイミングを楽しめます。' },
+            { label: '1株投資で少額スタート', text: '話題の会社の株を数千円だけ買い、少し増えたら利益を確定する練習ができます。' },
+            { label: 'お小遣い枠で安全に', text: '生活費とは完全に分けた「お小遣い枠」だけで遊ぶルールにすると安心して楽しめます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '数日〜数週間で売買する「スイングトレード（ミニ株）」',
+            what: 'ニュースや流行で注目が集まっている会社の株を買い、数日〜数週間ほどで少し値上がりしたら売って利益を確定する方法です。',
+            why: '何年もじっと待つより、世の中の動きや数字を見て「今だ！」とスピーディに動いて結果を出す方がワクワクできるからです。',
+            how: 'お小遣いの範囲（1〜3万円など）で、手数料が無料のネット証券の「1株投資」から練習を始めましょう。'
+          },
+          {
+            badge: 'ノーリスク練習',
+            title: 'ポイントを使った「アクティブポイント運用」',
+            what: 'お買い物で貯まったポイントを、実際の株価や指数に連動するコースに入れて、増えたタイミングで引き出す方法です。',
+            why: '現金が減るプレッシャーなしで、「いつ入れて・いつ引き出すか」のタイミングゲームを毎日楽しめます。',
+            how: 'PayPayポイント・楽天ポイント・Vポイントなどのアプリ内にある「ポイント運用」を今すぐオンにするだけ！'
+          }
+        ],
+        description: '世の中で今何が話題になっているか、数字がどう動いているかを素早くキャッチする俊敏さがあるため、数年ほったらかす投資よりも「数日〜数週間単位でチャンスを狙う短期〜中期投資」が肌に合っています。\n\n判断が早く「思っていた動きと違うな」と思ったらサッと切り替えられるフットワークの軽さが、短期の投資では大きな武器になります。',
+        strengths: [
+          'ニュースや流行の変化に敏感で、波に乗るスピードが圧倒的に速い',
+          '「ダメだ」と思ったときに引きずらずサッと手放す切り替えができる',
+          'スマホでの情報チェックやデータ確認が苦にならない'
+        ],
+        weaknesses: [
+          '借金をして大きな金額を動かす「FXのハイレバレッジ取引」や「信用取引」は初心者のうちは絶対NG！',
+          '10年完全に放置するだけの投資は退屈すぎて途中で飽きてしまいがちです'
+        ],
+        assets: ['1株からのスイングトレード', 'ポイント運用（アクティブコース）', 'テーマ別ETFの短期売買'],
+        assetNote: '「生活費や貯金には絶対に手をつけず、決めたお小遣い枠だけで遊ぶ」ルールにすると最高に楽しめます。',
+        advice: 'まずはお買い物ポイントの「ポイント運用」で値動きを体験し、慣れたら1万円以内のミニ株に挑戦してみましょう！'
+      },
+      'SATO': {
+        code: 'SATO',
+        name: 'マイルールで淡々と増やす「システム・ルール投資」タイプ',
+        group: 'イケイケ・作戦家グループ',
+        color: '#33a474',
+        gradient: 'from-[#33a474] to-[#237a55]',
+        emoji: '🎯',
+        tagline: '「誰の意見にも惑わされず、自分で決めた数字のルール通りに淡々と利益を積み上げる」',
+        topConclusion: {
+          icon: '🤖',
+          title: '「ロボアドバイザー（AI自動運用）」＆「ルール決めの1株投資」がおすすめ！',
+          summary: '感情に左右されず仕組み通りに運用するのが得意なあなたには、AIが自動で資産配分を調整してくれるロボアドバイザーや、予約注文を使ったルール投資がぴったりです。',
+          highlightRow: 'robo',
+          bullets: [
+            { label: 'AIにおまかせできる', text: 'ロボアドバイザーなら感情を挟まず、システム通りに世界中の資産へ自動分散してくれます。' },
+            { label: '予約注文でほったらかし', text: 'ネット証券の自動売買注文を使えば「＋10%で売る」などルール通りに動けます。' },
+            { label: '投資信託との併用も◎', text: '手数料を抑えたい場合は、インデックス投資信託の毎月自動積立も相性バツグンです。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: 'ルールを決めて売買する「マイルール・ミニ株投資」',
+            what: '「〇〇円まで下がったら買う」「＋10%増えたら売る」と事前に数字のルールを決めて、機械的に売買する方法です。',
+            why: 'SNSの騒ぎに流されず、自分で決めたロジック通りに冷静に行動できる職人肌のあなたに一番合っています。',
+            how: 'ネット証券の「自動売買注文（指値・逆指値）」機能を使えば、スマホに張り付かなくてもルール通りに取引できます。'
+          },
+          {
+            badge: 'ほったらかし活用',
+            title: 'AIにおまかせする「ロボアドバイザー投資」',
+            what: '最初の質問に答えるだけで、AI（ロボット）が世界中の資産に自動で分散投資し、バランス調整まで全部やってくれるサービスです。',
+            why: '感情を挟まずシステム通りにお金を運用する仕組みが、あなたの合理的な考え方にぴったりマッチします。',
+            how: 'ウェルスナビやROBOPROなどのサービスで、月1万円から自動積立を設定するだけでスタートできます。'
+          }
+        ],
+        description: '感情で一喜一憂するよりも、「どういう条件のときにどう動くか」というルールや仕組みを作るのが得意なため、感情を排除した「ルールベースの投資」や「AI自動運用」が向いています。\n\n他人の自慢話やSNSの煽りにまったく動じないクールさがあるため、一度自分なりの勝ちパターンを見つけると安定して成果を出し続けられます。',
+        strengths: [
+          '他人の意見や流行に流されない、クールでブレない判断力',
+          '「ここまで下がったらやめる」という損切りルールを冷静に守れる',
+          '失敗しても感情的にならず、データを見てルールを改善できる'
+        ],
+        weaknesses: [
+          '雰囲気や直感だけで買う「なんとなく投資」は自分の強みが消えてしまうので不向き',
+          'SNSの「絶対に儲かる！」といった甘い誘いには乗らない冷静さを保ちましょう'
+        ],
+        assets: ['1株投資のルール売買（指値注文）', 'ロボアドバイザー（AI自動運用）', 'デモトレードアプリでの練習'],
+        assetNote: '「〇〇%上がったら売る、〇〇%下がったら売る」と最初から予約注文を入れておくと、仕事中も気になりません。',
+        advice: '最初は無料の「株のデモトレードアプリ（仮想のお金で練習できるアプリ）」で、自分のルールが通用するか試してみましょう！'
+      },
+
+      // ==================== S + I グループ（イケイケ・冒険家） ====================
+      'SILG': {
+        code: 'SILG',
+        name: '好きな企業と未来を育てる「推し株・応援投資」タイプ',
+        group: 'イケイケ・冒険家グループ',
+        color: '#88619a',
+        gradient: 'from-[#88619a] to-[#654475]',
+        emoji: '🚀',
+        tagline: '「『このサービス大好き！未来を変える！』というワクワク感を信じて長く応援する」',
+        topConclusion: {
+          icon: '💖',
+          title: '「投資信託（つみたて）」＋「大好きな会社の1株（推し株）投資」がおすすめ！',
+          summary: '難しい数字よりも「この会社大好き！応援したい！」という気持ちを大切にできるあなたには、王道の投資信託で土台を作りつつ、好きな企業の株を1株ずつ応援買いする方法がぴったりです。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: '投資信託で安心ベース', text: 'まずは月数千円の投資信託で、世界中の会社にまるごと分散して安心感を作ります。' },
+            { label: '好きな会社を1株応援', text: '普段使っているカフェやアプリ、ゲーム会社の株を数千円から買って応援できます。' },
+            { label: '楽しみながら続けられる', text: '自分が応援している会社の新商品やニュースを見るのが楽しくなり、自然と知識がつきます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '大好きなブランド・企業を応援する「推し株（1株）投資」',
+            what: '普段使っているスマホアプリ、お気に入りのカフェ、応援したいゲーム会社などの株を少額から買って応援する方法です。',
+            why: '難しい数字の分析よりも「この会社はきっとみんなに愛されて伸びる！」という直感と熱量をエネルギーにできるからです。',
+            how: '1株から買える証券アプリで、普段よく使う身近な会社を3〜5社選んで数千円ずつ買ってみましょう。'
+          },
+          {
+            badge: '安心の土台作り',
+            title: '世界の成長にまるごと乗る「つみたて投資」',
+            what: '応援したい個別株とは別に、毎月決まった金額を自動で世界中の企業に積み立てていく方法です。',
+            why: 'ワクワクする応援枠の楽しさを守りつつ、将来の資産もしっかり育てる「いいとこ取り」ができます。',
+            how: '新NISAのつみたて投資枠で、月5,000円〜など無理のない金額を自動設定しておきます。'
+          }
+        ],
+        description: '「この技術はすごい！」「このお店、これからもっと流行るはず！」という未来への想像力と直感力が豊かなため、数字だけの投資よりも「自分が好きで応援したい会社や未来のテーマに投資するスタイル」が最高に楽しいタイプです。\n\nお金を増やすこと自体だけでなく、「社会や好きな会社を応援するワクワク感」を感じられるため、多少の値動きがあっても楽しく長く続けられます。',
+        strengths: [
+          'これから世の中で流行りそうなサービスにいち早く気づく感性がある',
+          '「応援したい」という気持ちがあるので、目先の小さな上下に一喜一憂しにくい',
+          '家族や友達と「この会社いいよね！」と情報交換しながら楽しく続けられる'
+        ],
+        weaknesses: [
+          'よく仕組みがわからない「暗号資産（仮想通貨）の草コイン」などへの一発勝負は危険なので避けましょう',
+          '応援したい気持ちが強すぎて、1つの会社だけにお金を入れすぎないよう注意！'
+        ],
+        assets: ['身近な大好き企業の1株投資', '未来テーマ（AI・環境など）の投資信託', '新NISA つみたて投資枠'],
+        assetNote: '「自分が普段お金を使っているお気に入りの会社」の株主になると、買い物をするたびにちょっと嬉しい気分になれます。',
+        advice: '毎日使っているアプリや好きな商品を3つ思い浮かべて、その会社の株が1株いくらで買えるか調べてみましょう！'
+      },
+      'SILO': {
+        code: 'SILO',
+        name: '未来の原石を見つける「先取りテーマ・長期投資」タイプ',
+        group: 'イケイケ・冒険家グループ',
+        color: '#88619a',
+        gradient: 'from-[#88619a] to-[#654475]',
+        emoji: '🦄',
+        tagline: '「みんなが気づく前の『未来の当たり前』を直感でキャッチし、何年もじっくり待つ」',
+        topConclusion: {
+          icon: '🌱',
+          title: '「未来テーマ型の投資信託（少額積立）」がいちばんおすすめ！',
+          summary: '世間の流行に流されず「10年後はこれが伸びる！」という直感を信じてのんびり待てるあなたには、次世代テクノロジーや新興国などにまとめて投資できる投資信託の積立が向いています。',
+          highlightRow: 'robo',
+          bullets: [
+            { label: 'テーマ丸ごと分散投資', text: '1社だけでなく「AI」「宇宙」「新興国」など分野まるごとに分散できる投資信託が安心です。' },
+            { label: 'ほったらかしでOK', text: '毎月数千円の自動積立に設定すれば、毎日のニュースを気にせず数年単位で育てられます。' },
+            { label: '全世界株との組み合わせ', text: '王道の全世界株式の投資信託をベースにすると、さらに安心して未来の種まきができます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '話題になる前の分野に育てる「先取りテーマ投資（少額積立）」',
+            what: 'まだ世間ではあまり騒がれていないけれど、「5年後・10年後には絶対必要になる！」と感じる分野の投資信託を少しずつ積み立てる方法です。',
+            why: '周囲の流行に流されず、自分の直感で「未来の原石」を見つけて何年もマイペースに待ち続けられる大物気質があるからです。',
+            how: '新興国（インドなど）や次世代テクノロジーなど、自分がピンときた分野のパック商品を毎月数千円ずつ積み立てます。'
+          },
+          {
+            badge: 'マイペースに楽しむ',
+            title: '自分が目をつけた企業の「ほったらかし1株投資」',
+            what: '「この会社はユニークで面白い！」と直感で選んだ会社の株を1株ずつ買い、あとは数年単位で忘れたふりをして待つ方法です。',
+            why: '毎日の細かい値動きを気にせず、自分の感覚を信じてのんびり待つスタイルがストレスなく続きます。',
+            how: '余裕資金で数社の株を1株ずつ買い、アプリを見るのは半年に1回くらいにしておきましょう。'
+          }
+        ],
+        description: '「みんなと同じじゃつまらない」という独自の視点と、世間のブームが来る前に「これからはこれが来る」と察知する鋭い直感を持っているため、未来の成長分野に早くから種をまく「先取り長期投資」に向いています。\n\n一度「これだ」と選んだら他人の意見に左右されず何年も持ち続けられるため、数年後に大きな花を咲かせるポテンシャルを持っています。',
+        strengths: [
+          '世の中のブームが来る前の小さな変化に気づく独自のセンスがある',
+          '周囲が騒いでいても動じず、自分のペースで何年も持ち続けられる',
+          '細かい数字や日々のニュースに振り回されないおおらかさがある'
+        ],
+        weaknesses: [
+          '毎日画面に張り付いて数円単位の利益を狙う「超短期トレード」は退屈でストレスになります',
+          '直感だけで大金を一度に入れるのではなく、少しずつ分けて買うのが安心です'
+        ],
+        assets: ['新興国・次世代テーマの投資信託', 'ユニークな成長企業の1株投資', '長期ほったらかし積立'],
+        assetNote: '「10年後に世の中がどうなっているか？」を想像しながら選ぶと、あなたらしい素敵な投資ができます。',
+        advice: '「10年後に伸びていそうな国や分野」を1つだけ選んで、月2,000円からの積立で未来への種まきをしてみましょう！'
+      },
+      'SITG': {
+        code: 'SITG',
+        name: '今バズってる波に乗る「トレンド・ポイント投資」タイプ',
+        group: 'イケイケ・冒険家グループ',
+        color: '#88619a',
+        gradient: 'from-[#88619a] to-[#654475]',
+        emoji: '🏄',
+        tagline: '「今話題のトレンドを肌感覚でキャッチ！軽やかなフットワークで波を乗りこなす」',
+        topConclusion: {
+          icon: '🎁',
+          title: 'まずは現金いらずの「ポイント運用・ポイント投資」がいちばんおすすめ！',
+          summary: '今話題のブームに軽やかに乗って楽しみたいあなたには、普段のお買い物で貯まったポイントをそのまま運用に回せる「ポイント運用」から始めるのが一番手軽で安全です。',
+          highlightRow: 'point',
+          bullets: [
+            { label: '現金ゼロで今すぐ体験', text: '楽天・PayPay・Vポイントなど、手持ちの100ポイントからスマホで1分で始められます。' },
+            { label: 'いつでも引き出せる', text: '「ちょっと増えた！」と思ったらすぐに通常ポイントに戻してお買い物に使える軽快さがあります。' },
+            { label: '慣れたら投資信託へ', text: 'ポイントで値動きに慣れたら、少額の投資信託積立にステップアップするとさらに安心です。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '現金いらずで波に乗る「ポイント投資・ポイント運用」',
+            what: '普段のショッピングやポイ活で貯まったポイントを、話題の株価コースやゴールド（金）コースなどに入れて増やす方法です。',
+            why: '「今これが話題！」というブームにパッと乗れて、満足したらすぐにポイントに戻して使える軽快さがあなたにぴったり！',
+            how: '楽天ポイント、PayPayポイント、dポイント、Vポイントなど、普段貯めているポイントの運用機能を使います。'
+          },
+          {
+            badge: '少額でワクワク',
+            title: '話題の優待・人気企業の「ミニ株ちょい乗り投資」',
+            what: 'SNSやテレビで話題になっている人気企業の株を1株（数千円）だけ買ってみて、値動きやニュースを楽しむ方法です。',
+            why: '難しい計算よりも「今勢いがあるもの」を体験しながら楽しむことで、自然とお金の知識が身につきます。',
+            how: '1株から買えるスマホ証券で、お小遣いの範囲（月5,000円以内など）で気になる株を1つ買ってみましょう。'
+          }
+        ],
+        description: '今世の中で何が流行っているか、みんなが何にワクワクしているかを肌感覚で捉えるのがとても上手なため、固い長期戦よりも「トレンドの波に軽やかに乗って楽しむ投資」が向いています。\n\n執着しすぎず「おっ、増えたから一旦おしまいにしよう！」とサッと切り替えられる柔軟さが魅力です。',
+        strengths: [
+          '世の中のブームや空気感の変化をキャッチするセンスが抜群',
+          '新しいスマホアプリやお得なキャンペーンを使いこなすのが上手',
+          '執着しすぎず、状況に合わせて軽やかに切り替えられる'
+        ],
+        weaknesses: [
+          '「乗り遅れたくない！」と焦って、ブームの終わりに大金をつぎ込むのは危険なので避けましょう',
+          '複雑な金融商品やレバレッジ取引（借金して投資する仕組み）は手を出さないのが鉄則です'
+        ],
+        assets: ['各種ポイント運用（楽天・PayPay・Vポイント等）', '1株からのミニ株投資', '話題のテーマ型投資（お小遣い枠）'],
+        assetNote: 'まずは現金を使わない「ポイント運用」をメインにすると、減るストレスなく毎日ワクワク楽しめます。',
+        advice: '今持っているお買い物ポイントを500ポイントだけ「ポイント運用」に入れて、毎日どう増減するか体験してみましょう！'
+      },
+      'SITO': {
+        code: 'SITO',
+        name: '直感とフットワークで動く「おつり・気まぐれミニ投資」タイプ',
+        group: 'イケイケ・冒険家グループ',
+        color: '#88619a',
+        gradient: 'from-[#88619a] to-[#654475]',
+        emoji: '🐆',
+        tagline: '「難しいマニュアルはいらない！自分の直感とタイミングで自由に軽やかに動く」',
+        topConclusion: {
+          icon: '🪙',
+          title: '「おつり投資アプリ」＆「ポイント投資」がいちばんおすすめ！',
+          summary: '分厚い本を読んで計画を立てるのが苦手なあなたには、お買い物の端数（おつり）やポイントを自動で投資信託などに回してくれる「ながら投資」がストレスゼロでぴったりです。',
+          highlightRow: 'point',
+          bullets: [
+            { label: '勉強ゼロでスタート', text: '普段の買い物の「おつり」やポイントを自動で運用してくれるので、難しい知識がいりません。' },
+            { label: '中身はプロの投資信託', text: '少額のおつりでも、中身は世界中の資産に分散された投資信託でしっかり運用されます。' },
+            { label: 'お小遣い上限で安心', text: '「月5,000円まで」と上限だけ決めておけば、あとは直感のまま自由に楽しめます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: 'お買い物のついでに増やす「おつり投資・ポイント投資」',
+            what: 'クレジットカードや電子マネーでお買い物をした端数（おつり）やポイントを、アプリで気軽に運用に回す方法です。',
+            why: '分厚い本を読んで計画を立てるのが苦手なあなたでも、日常の延長でゲーム感覚のまま自然に投資を始められます。',
+            how: 'トラノコなどの「おつり投資アプリ」や、普段使っているポイントアプリの運用コースをオンにするだけ！'
+          },
+          {
+            badge: '気分で楽しむ',
+            title: 'ピンときたときだけ買う「気まぐれ1株ショッピング」',
+            what: '毎月決まった日に買うのではなく、「なんとなく今がチャンスな気がする！」と思った日に好きな株を1株だけ買う方法です。',
+            why: 'ルールに縛られず自分の野生の勘とタイミングで自由に動けるスタイルが、一番ストレスなく続きます。',
+            how: '証券口座に1〜2万円だけお小遣いを入れておき、スマホアプリでネットショッピング感覚で1株ずつ買ってみましょう。'
+          }
+        ],
+        description: '他人のアドバイスや細かいルールに縛られるのが苦手で、「なんとなく今がチャンス！」という自分の直感で動きたいタイプなので、堅苦しい計画がいらない「おつり投資」や「1株単位の自由なミニ投資」がぴったりです。\n\n周りの人がパニックになっているときでも「むしろ今がお買い得かも？」と逆の発想ができるユニークな度胸を持っています。',
+        strengths: [
+          '固定観念にとらわれない自由な発想と抜群の行動力',
+          '周囲の空気に飲まれず、自分の直感でチャンスを掴める',
+          '失敗しても引きずらず、ポジティブに切り替えられる'
+        ],
+        weaknesses: [
+          '細かい計算や企業分析が必要な「本格デイトレード」は面倒になってしまい不向き',
+          '気分で使ってしまわないよう、「投資用のお小遣い上限」だけは最初に決めておきましょう'
+        ],
+        assets: ['おつり投資アプリ', 'ポイント投資', '1株からの気まぐれミニ株'],
+        assetNote: '「月に使っていいのは5,000円まで」と上限さえ決めておけば、あとは直感のまま自由に楽しんで大丈夫です！',
+        advice: 'スマホで5分で始められる「ポイント運用」か「おつり投資アプリ」をダウンロードして、まずは数百円から遊んでみましょう！'
+      },
+
+      // ==================== D + A グループ（コツコツ・設計士） ====================
+      'DALG': {
+        code: 'DALG',
+        name: '一番失敗しにくい「新NISA・王道つみたて投資」タイプ',
+        group: 'コツコツ・設計士グループ',
+        color: '#4298b4',
+        gradient: 'from-[#4298b4] to-[#2f748a]',
+        emoji: '🏛️',
+        tagline: '「データとみんなの成功例に学び、一番安全で確実な王道ルートを歩む優等生」',
+        topConclusion: {
+          icon: '🏆',
+          title: 'まずは「投資信託（新NISAのつみたて投資）」がいちばんおすすめです！',
+          summary: '1つの商品を買うだけで世界中のたくさんの会社にまとめて投資できるため、投資がはじめての方でも値動きのハラハラを抑えながら、コツコツ育てやすい仕組みになっています。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: 'プロにおまかせできる', text: '自分で何十社もの会社を調べたり毎日売買したりしなくても、専門家が自動で運用してくれます。' },
+            { label: '少額からスタートできる', text: '月数百円〜数千円など、お小遣いや無理のない範囲から始められるサービスが多いです。' },
+            { label: '分散で安心感がある', text: '「世界中の株に広く投資するタイプ」なら、どこか1つの会社が調子を崩しても他でカバーできます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '新NISAでの「低コスト・インデックスつみたて投資」',
+            what: '手数料がとても安く、世界中の何千もの会社に自動で分散投資してくれる人気パック（投資信託）を毎月コツコツ積み立てる方法です。',
+            why: '歴史的なデータで「一番失敗しにくく資産が増えやすい」と証明されている王道の方法なので、堅実なあなたに100点満点の相性！',
+            how: 'ネット証券で新NISA口座を開き、「eMAXIS Slim 全世界株式（オール・カントリー）」などの定番商品を毎月自動積立に設定します。'
+          },
+          {
+            badge: 'さらに安心',
+            title: 'ポイント還元が受けられる「クレカ積立」',
+            what: '毎月の積立代金をクレジットカードで自動決済することで、積み立てるだけでポイントも貯まるお得な方法です。',
+            why: 'お得で合理的な仕組みをきちんと調べて活用するのが得意なあなたの強みがそのまま活かせます。',
+            how: '楽天証券×楽天カード、SBI証券×三井住友カードなど、普段使っているカードと相性の良い証券会社を選びましょう。'
+          }
+        ],
+        description: 'ギャンブルのような危ない橋は絶対に渡らず、過去の歴史やデータで「一番安全で合理的」と証明されている王道のやり方をしっかり学んで実践できるため、投資の優等生である「新NISAのインデックスつみたて投資」が最も向いています。\n\n一度正しい仕組みを作ってしまえば、あとは時間が勝手にお金を育ててくれるため、初心者でも成功する確率が非常に高いタイプです。',
+        strengths: [
+          'データと王道のやり方に基づいた、とても堅実で失敗しにくい進め方',
+          '新NISAやクレカ積立など、お得な仕組みをきちんと調べて活用できる',
+          '長い目で考えられるので、途中の小さな値動きに慌てない'
+        ],
+        weaknesses: [
+          '値動きが激しい「暗号資産（仮想通貨）」や「FX」、流行りのテーマ株への一括投資はストレスが大きいので避けましょう',
+          '「一攫千金」を狙う投機的なやり方はあなたの堅実な性格と真逆なので不向きです'
+        ],
+        assets: ['新NISA つみたて投資枠', '全世界株式（オール・カントリー）', 'クレジットカード積立'],
+        assetNote: '「毎月決まった日に自動で積み立てて、あとはほったらかす」という一番シンプルな方法があなたにとっての最強の武器です。',
+        advice: 'まずは普段使っているポイントやクレジットカードと相性の良いネット証券を1つ選び、月3,000円から自動積立を設定しましょう！'
+      },
+      'DALO': {
+        code: 'DALO',
+        name: '毎年のお礼を楽しむ「堅実・高配当株＆優待投資」タイプ',
+        group: 'コツコツ・設計士グループ',
+        color: '#4298b4',
+        gradient: 'from-[#4298b4] to-[#2f748a]',
+        emoji: '🦉',
+        tagline: '「流行りに目もくれず、本当に丈夫で長持ちする『安心の優良企業』をじっくり選ぶ」',
+        topConclusion: {
+          icon: '💰',
+          title: '「日本の高配当株（1株ずつ）」＆「投資信託」の組み合わせがおすすめ！',
+          summary: '株価の上下でドキドキするよりも、毎年チャリンとお小遣い（配当金）が入ってくる安心感を好むあなたには、経営が安定した有名企業の株を1株ずつ持つ方法がぴったりです。',
+          highlightRow: 'dividend',
+          bullets: [
+            { label: '毎年お小遣いが届く', text: '銀行や通信会社などの安定した企業の株を持つと、年1〜2回の配当金が楽しめます。' },
+            { label: '1株から安全に分散', text: '最初から大金を使わず、1株（数千円）ずつ複数の優良企業に分けて買うと安心です。' },
+            { label: '投資信託との併用も◎', text: 'より手間を減らしたい場合は、配当重視の投資信託を選ぶのも賢い方法です。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '毎年お小遣いがもらえる「日本の高配当株投資（1株ずつ）」',
+            what: '経営が安定している日本の有名企業（通信・銀行・商社など）の株を持ち、毎年1〜2回もらえる「配当金（利益のおすそ分け）」を楽しむ方法です。',
+            why: '「株価の上下でドキドキするより、確実にチャリンとお金が入ってくる安心感」を好む堅実なあなたにぴったり！',
+            how: '1株から買えるネット証券で、配当金を長く出し続けている安定した大企業の株を少しずつ買い集めます。'
+          },
+          {
+            badge: '超安全資産',
+            title: '元本割れしない「個人向け国債（変動10年）」',
+            what: '日本国が発行する安全な債券で、銀行の普通預金より高い利息がもらえ、1年経てばいつでも元本保証で解約できる仕組みです。',
+            why: '「絶対に減らしたくない貯金」の置き場所として、数字や仕組みに納得して安心して預けられます。',
+            how: 'ネット証券や銀行で1万円から購入でき、金利が上がればもらえる利息も自動で増えるので安心です。'
+          }
+        ],
+        description: '周囲の騒がしいウワサには一切惑わされず、「この会社は借金が少なくて経営が安定しているか」「毎年ちゃんとお礼（配当金）をくれそうか」を自分の目でじっくり確かめる堅実派なので、「優良企業の配当金投資」や「国債などの安全資産」が向いています。\n\n一度「これなら安心！」と納得して選んだら、あとは何年も大切に持ち続け、毎年届く配当金の通知を見てニッコリできるタイプです。',
+        strengths: [
+          '世間の流行や煽りに一切乗らない、落ち着いた大人な判断力',
+          '数字や仕組みをきちんと理解してから動くので大きな失敗をしない',
+          '一度決めたら長く続けられる、抜群の安定感と継続力'
+        ],
+        weaknesses: [
+          '赤字続きだけど夢があるベンチャー企業への投資や、短期売買は不安になりやすいので不向き',
+          '安全を重視しすぎて「全部タンス預金や普通預金のまま」だと物価上昇に負けてしまうので少しずつ分散しましょう'
+        ],
+        assets: ['日本の優良高配当株（1株から）', '個人向け国債（変動10年）', '新NISA 成長投資枠'],
+        assetNote: '「株価が上がった・下がった」ではなく「毎年もらえる配当金が少しずつ増えていく喜び」に注目すると楽しく続けられます。',
+        advice: '身近な通信会社や銀行、食品メーカーなど、経営が安定している日本の有名企業の株を「1株だけ」買ってみましょう！'
+      },
+      'DATG': {
+        code: 'DATG',
+        name: 'お得と安全を両立する「株主優待＆バランス型投資」タイプ',
+        group: 'コツコツ・設計士グループ',
+        color: '#4298b4',
+        gradient: 'from-[#4298b4] to-[#2f748a]',
+        emoji: '🛡️',
+        tagline: '「損をするのは絶対イヤ！だからこそお得な優待や安全性の高い仕組みを賢く選ぶ」',
+        topConclusion: {
+          icon: '🛍️',
+          title: '「身近な企業の株主優待」＆「バランス型投資信託」がおすすめ！',
+          summary: 'スーパーや飲食店など普段よく使うお店の「株主優待（お買い物券や商品）」や、値動きが穏やかな「バランス型投資信託」なら、生活のお得感と安心感を両立できます。',
+          highlightRow: 'dividend',
+          bullets: [
+            { label: '生活がお得になる優待', text: '食事券や日用品が届く株主優待なら、株価の小さな上下を気にせず楽しく続けられます。' },
+            { label: '値動きが穏やかな投資信託', text: '株だけでなく安全な「債券」も混ぜたバランス型投資信託なら、値下がり幅を抑えられます。' },
+            { label: 'まずはポイント運用から', text: '現金が減るのが不安な場合は、お買い物ポイントの運用から慣れるのもおすすめです。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: 'お買い物券や商品が届く「身近な企業の株主優待投資」',
+            what: 'スーパー、飲食店、ドラッグストアなど、普段よく使うお店の株を持ち、年1〜2回届く「優待券や自社商品」を楽しむ方法です。',
+            why: '株価の上下だけでなく「生活が直接お得になる確実なリターン」があるため、損をしたくない慎重派のあなたも心が安定します！',
+            how: '1株から優待がもらえる隠れ優待銘柄や、数万円で買える身近なお店の株からスタートするのがおすすめです。'
+          },
+          {
+            badge: '値動きが穏やか',
+            title: '株と債券をミックスした「バランス型ファンドの積立」',
+            what: '値動きが大きい「株」だけでなく、値動きがとても穏やかな「債券（国や企業の借用証書）」を混ぜた安心パックを積み立てる方法です。',
+            why: 'ニュースで株価が下がったときもクッションのように下げ幅を和らげてくれるので、夜も安心して眠れます。',
+            how: '新NISAのつみたて投資枠で「eMAXIS Slim バランス（8資産均等型）」などの定番商品を少額から積み立てます。'
+          }
+        ],
+        description: '「大切なお金を減らしたくない！」という守りの意識が高く、ニュースやお得情報をこまめにチェックするマメさがあるため、実生活でお得を実感できる「株主優待投資」や、値動きがマイルドな「バランス型投資」が向いています。\n\n欲張りすぎず「確実にお得なもの・安心できるもの」を選ぶバランス感覚が、あなたの資産をしっかり守ってくれます。',
+        strengths: [
+          '危険を察知する能力が高く、取り返しのつかない大損を絶対にしない',
+          '優待やポイントなど、お得な情報を見つけて生活に活かすのが上手',
+          '欲張りすぎず、小さなプラスや優待品でも素直に満足できる'
+        ],
+        weaknesses: [
+          '値動きが激しい外国株100%の投資や、毎日売買するトレードはハラハラしすぎて疲れてしまうので避けましょう',
+          '「もう少し下がってから…」と完璧なタイミングを待ちすぎると機会を逃しやすいので少額積立が安心です'
+        ],
+        assets: ['身近なお店の株主優待株', 'バランス型投資信託（8資産均等など）', 'ポイント運用'],
+        assetNote: '「株価が多少上下しても、毎年お食事券やカタログギフトが届くから嬉しい！」と思える銘柄を選ぶと長続きします。',
+        advice: '普段よく行くスーパーやカフェ、ドラッグストアが「株主優待」をやっているかスマホで検索してみましょう！'
+      },
+      'DATO': {
+        code: 'DATO',
+        name: '減らさず確実に積み上げる「元本重視・鉄壁つみたて」タイプ',
+        group: 'コツコツ・設計士グループ',
+        color: '#4298b4',
+        gradient: 'from-[#4298b4] to-[#2f748a]',
+        emoji: '⚖️',
+        tagline: '「感情に流されず、一番リスクの低い安全な置き場所を組み合わせてコツコツ守る」',
+        topConclusion: {
+          icon: '🔒',
+          title: 'まずは「ポイント運用」＋「元本保証の個人向け国債・定期預金」がおすすめ！',
+          summary: '「大切なお金を1円でも減らしたくない！」という堅実なあなたには、まず現金が減らないポイント運用で投資に慣れつつ、貯金は元本保証の国債や高金利ネット銀行で守る方法がベストです。',
+          highlightRow: 'point',
+          bullets: [
+            { label: 'ポイント運用なら元本ゼロ', text: 'お買い物で貯まったポイントだけを使うので、自分のお財布が傷む心配がありません。' },
+            { label: '国債は元本割れなし', text: '日本国が発行する「個人向け国債」なら、1年経てばいつでも元本保証で解約できます。' },
+            { label: '慣れてきたら月1,000円積立', text: '仕組みに納得できたら、バランス型の投資信託を月1,000円だけ試してみましょう。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '元本割れゼロの「個人向け国債 ＋ 高金利ネット銀行預金」',
+            what: '国が元本を保証してくれる「個人向け国債」や、メガバンクの数十倍の金利がつくネット銀行の定期預金を組み合わせる方法です。',
+            why: '「1円でも減るのは絶対にイヤ！」という鉄壁の守り重視のあなたにとって、一番ストレスがなく確実に増やせる方法です。',
+            how: 'あおぞら銀行BANK支店やSBI新生銀行などのネット銀行、または証券会社で1万円から購入できる個人向け国債を活用します。'
+          },
+          {
+            badge: 'ノーリスク投資体験',
+            title: '現金を使わない「ポイント投資 ＋ 月1,000円積立」',
+            what: '元本保証の貯金をメインにしつつ、お買い物で貯まったポイントや月1,000円だけの超少額で投資信託を体験する方法です。',
+            why: '自分のお財布（元本）を傷つけない範囲であれば、冷静な計算力を活かして安心して投資の仕組みを学べます。',
+            how: 'まずは普段貯めているポイントを運用に回し、慣れたら月1,000円だけ新NISAのバランス型ファンドを設定します。'
+          }
+        ],
+        description: '他人の意見や世間の盛り上がりに一切影響されず、「どうすれば一番リスクをゼロに近づけられるか」を冷静に計算できるため、まずは「元本保証の国債・高金利預金」で鉄壁の守りを作り、そこに「ポイント投資や月1,000円の超少額積立」を少しだけ足す方法が最も向いています。\n\n派手さはなくても「確実にプラスを積み上げる」誠実なスタイルがあなたにぴったりです。',
+        strengths: [
+          '徹底して安全を第一に考える、鉄壁の守り力とリスク管理能力',
+          '他人の自慢話やSNSの煽りに一切惑わされない落ち着いた自分軸',
+          '決めたルール通りにコツコツ積み上げる誠実さがある'
+        ],
+        weaknesses: [
+          '元本保証がない「個別株」や「暗号資産」「FX」はストレスが大きくなるだけなので手を出さないのが正解です',
+          '「投資は怖いもの」とゼロか100かで考えず、ポイントや1,000円だけ試してみると視野が広がります'
+        ],
+        assets: ['個人向け国債（元本保証）', '高金利ネット銀行の定期預金', 'ポイント投資・月1,000円積立'],
+        assetNote: '「貯金の9割は元本保証の安全な場所、残りの1割（またはポイント）だけ運用に回す」と決めると完璧な安心感が得られます。',
+        advice: 'まずはお買い物ポイントの「ポイント運用」と、金利の高いネット銀行口座の開設から始めてみましょう！'
+      },
+
+      // ==================== D + I グループ（コツコツ・見守り） ====================
+      'DILG': {
+        code: 'DILG',
+        name: 'プロにおまかせで安心「バランス型・おまかせ積立」タイプ',
+        group: 'コツコツ・見守りグループ',
+        color: '#e4ae3a',
+        gradient: 'from-[#e4ae3a] to-[#c49022]',
+        emoji: '🌻',
+        tagline: '「難しいことはプロにおまかせ！信頼できる仕組みで家族や未来の安心をゆっくり育てる」',
+        topConclusion: {
+          icon: '🌻',
+          title: 'まずは「バランス型の投資信託（つみたて投資）」がいちばんおすすめです！',
+          summary: '1つの商品を買うだけで世界中の株や債券にプロがバランスよく分けて投資してくれるため、難しい勉強をしなくても、安心して長くコツコツ育てられます。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: 'プロに全部おまかせ', text: '自分でニュースを見て売り買いしなくても、専門家が資産のバランスを自動調整してくれます。' },
+            { label: '値動きがマイルドで安心', text: '株だけでなく値動きの穏やかな債券も入っている「バランス型」ならハラハラしにくいです。' },
+            { label: '月1,000円〜から始められる', text: '新NISAのつみたて投資枠を使えば、無理のない金額で自動引き落としができます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: 'プロが自動で調整してくれる「バランス型ファンドの積立」',
+            what: '世界中の株や債券、不動産などにプロがバランスよく分けて投資し、メンテナンスまで全部やってくれるパック商品を積み立てる方法です。',
+            why: '難しい数字や専門用語を自分で勉強しなくても、「プロにおまかせで安心」という温かい信頼感を持って長く続けられるからです！',
+            how: '新NISAのつみたて投資枠で「バランス型（4資産均等や8資産均等）」を選び、毎月自動引き落としに設定します。'
+          },
+          {
+            badge: '質問に答えるだけ',
+            title: '診断結果におまかせする「ロボアドバイザー自動積立」',
+            what: '「年齢」や「どれくらい安心重視か」などの簡単な質問に答えるだけで、あなた専用の安心プランを自動で運用してくれるサービスです。',
+            why: 'あれこれ自分で悩む必要がなく、一度設定すればあとは普段の楽しい暮らしに集中できるのが魅力です。',
+            how: 'ウェルスナビや松井証券の投信工房など、画面が見やすくてサポートが丁寧なサービスで月5,000円から始められます。'
+          }
+        ],
+        description: '難しい数字の計算やチャート分析よりも、「安心して長く続けられるか」「自分や家族の未来に役立つか」という温かみのある視点を大切にするため、プロやAIが全部おまかせで管理してくれる「バランス型の自動積立」が最も向いています。\n\n無理な勝負をしないため大切なお金を危険にさらすことがなく、信頼できる仕組みに乗ることで着実に未来の安心を育てられます。',
+        strengths: [
+          '無理な勝負をしないため、大切なお金を危険にさらさない堅実さ',
+          'わかりやすい制度や信頼できるプロのおすすめを素直に取り入れられる',
+          '一度仕組みを作れば、長く穏やかに続けられる'
+        ],
+        weaknesses: [
+          '自分で企業分析をしてタイミングを見極める「個別株の売買」は迷いすぎて疲れてしまうので不向き',
+          'テレビで「株価暴落！」と騒いでいても、慌てて解約しないことが一番大切です'
+        ],
+        assets: ['バランス型投資信託（プロにおまかせ）', 'ロボアドバイザー自動積立', '新NISA つみたて投資枠'],
+        assetNote: '「難しいことは全部プロにおまかせして、私は普段の仕事や趣味を楽しむ！」と割り切るのが一番うまくいきます。',
+        advice: 'まずは月3,000円から「バランス型ファンド」の自動積立を設定し、あとはアプリの通知をオフにしてのんびり見守りましょう！'
+      },
+      'DILO': {
+        code: 'DILO',
+        name: '自分の歩幅でゆっくり育てる「ほったらかし定額積立」タイプ',
+        group: 'コツコツ・見守りグループ',
+        color: '#e4ae3a',
+        gradient: 'from-[#e4ae3a] to-[#c49022]',
+        emoji: '🐢',
+        tagline: '「周りと比べず、自分の心地よい歩幅で一生モノの安心をゆっくり育てる」',
+        topConclusion: {
+          icon: '🐢',
+          title: '「投資信託のほったらかし自動積立（月1,000円〜）」がいちばんおすすめ！',
+          summary: '周りと比べず自分のペースを大切にできるあなたには、最初の1回だけ自動積立を設定して、あとは毎日画面を見ずに何年もほったらかしにできる投資信託がぴったりです。',
+          highlightRow: 'trust',
+          bullets: [
+            { label: '最初の設定だけで完了', text: '毎月決まった日に自動で引き落とされるので、毎日の管理や勉強は一切いりません。' },
+            { label: '広く分散して安心感◎', text: '世界中の会社にまとめて投資する投資信託なら、のんびり長く持ち続けられます。' },
+            { label: '忘れるくらいの金額でOK', text: '月1,000円〜3,000円など、普段の生活が1ミリも変わらない金額から始められます。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '存在を忘れるくらい気楽な「月1,000円〜のほったらかし積立」',
+            what: '毎月お給料日のあとに、コーヒー数杯分（1,000円〜5,000円）が自動で引き落とされて、世界の資産に積み立てられる方法です。',
+            why: '「隣の人がいくら増やした」といった話に興味がなく、一度始めたらニュースすら見ずに何年もマイペースに続けられる才能があるからです！',
+            how: 'ネット証券で新NISAの自動積立を一度だけ設定し、あとはパスワードを忘れるくらい放っておくのがコツです。'
+          },
+          {
+            badge: '銀行感覚で安心',
+            title: '自動貯金と組み合わせる「先取り自動積立」',
+            what: '毎月決まった日に「貯金用口座」と「少額の積立投資」に自動で振り分けて、自然とお金が貯まる仕組みを作る方法です。',
+            why: '手続きや毎日の管理が面倒になりがちなあなたでも、最初の1回だけ設定すればあとは完全自動で続けられます。',
+            how: '住信SBIネット銀行や楽天銀行などの「定額自動振替」と証券口座の自動積立を連携させましょう。'
+          }
+        ],
+        description: '周りと比べず「自分が毎日穏やかに暮らせればそれで十分」という素敵な自分軸を持っているため、毎日スマホをチェックする必要がまったくない「完全ほったらかしの少額自動積立」が最高に向いています。\n\n一度「これなら心地よく続けられる」と納得して設定すれば、何年でも静かにコツコツ続けられるため、気づいたときには大きな安心が育っています。',
+        strengths: [
+          '他人と比べないため、焦りや欲による失敗がほとんどない',
+          '一度始めたら、周りの雑音に惑わされず何年もマイペースに続けられる',
+          '普段の生活費と貯金のバランスを大切にする健やかさがある'
+        ],
+        weaknesses: [
+          '毎日相場をチェックする必要がある「短期売買」や「個別株の頻繁な入れ替え」は心地よい日常が壊れるので不向き',
+          '銀行の普通預金だけに100%置きっぱなしだと物価上昇で目減りするので、少額だけ積立に回すのがおすすめです'
+        ],
+        assets: ['完全ほったらかしの自動積立', 'バランス型・全世界株式の少額積立', '銀行の自動先取り仕組み'],
+        assetNote: '「投資していることを忘れるくらいの金額」で始めると、心の平穏を1ミリも乱さずに資産を育てられます。',
+        advice: '今週末に30分だけ時間を作って、月2,000円の「自動つみたて」を設定し、あとは来年の同じ時期まで見ないでおきましょう！'
+      },
+      'DITG': {
+        code: 'DITG',
+        name: '現金が減らない安心スタート「ポイント運用＆優待」タイプ',
+        group: 'コツコツ・見守りグループ',
+        color: '#e4ae3a',
+        gradient: 'from-[#e4ae3a] to-[#c49022]',
+        emoji: '🐬',
+        tagline: '「まずは現金を減らさない安全な方法でスタート！お得を楽しみながら感覚をつかむ」',
+        topConclusion: {
+          icon: '✨',
+          title: 'まずは現金が減らない「ポイント運用」から始めるのがいちばんおすすめ！',
+          summary: '「大切なお金が減ったらどうしよう…」と不安になりやすいはじめてさんには、普段のお買い物ポイントを使って値動きを体験できる「ポイント運用」が安心感バツグンです。',
+          highlightRow: 'point',
+          bullets: [
+            { label: '現金を1円も使わない', text: '楽天・PayPay・Vポイントなど、お買い物で貯まったポイントだけで練習できます。' },
+            { label: '100ポイントからすぐできる', text: '口座開設などの難しい手続きなしで、いつものポイントアプリから1分で始められます。' },
+            { label: '慣れたら優待や投資信託へ', text: '値動きの感覚がつかめたら、身近なお店の株主優待や少額の投資信託へ進みましょう。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: 'お財布が痛まない「お買い物ポイント運用」',
+            what: 'スーパーやネットショッピングで貯まったポイントを運用に回し、増えたらまたお買い物に使えるノーリスクの体験方法です。',
+            why: '「大切な現金が減ったらどうしよう…」とドキドキしやすい慎重派のあなたでも、ポイントなら心の負担ゼロで楽しく始められるからです！',
+            how: '楽天ポイント、Vポイント、PayPayポイント、dポイントなど、普段一番貯めているポイントアプリから100ポイント単位で始められます。'
+          },
+          {
+            badge: '慣れてきたら',
+            title: '暮らしが楽しくなる「少額の株主優待・応援投資」',
+            what: 'ポイント運用で「投資ってこういう感じか！」と慣れたあとに、普段よく使うお店の株を少額から持って優待券をもらう方法です。',
+            why: '世の中で話題のお得情報や、みんなが喜ぶサービスを見つけるのが上手なあなたのセンスが活かせます。',
+            how: 'まずは数千円〜数万円で買える身近な企業の株や、1株から優待がもらえる銘柄から試してみましょう。'
+          }
+        ],
+        description: '周囲の空気やニュースの雰囲気に敏感で、「危なそうなら早めに避けたい」という防御力が高いタイプなので、いきなり大きな現金を使う投資ではなく、まずはお財布が痛まない「ポイント運用」からスタートするのが一番向いています。\n\nポイントで値動きの感覚に慣れてから少しずつ少額積立へステップアップすることで、不安を感じずに楽しく続けられます。',
+        strengths: [
+          '危ない空気を直感的に察知して、大きな損をする前に身を守れる',
+          '世の中の流行やみんなが喜ぶお得なサービスに敏感',
+          '欲張りすぎず、小さなプラスやポイント増加でも素直に喜べる'
+        ],
+        weaknesses: [
+          '最初から大金を一度に入れる「一括投資」や値動きの激しい「仮想通貨・FX」は不安で眠れなくなるので絶対NG！',
+          'ちょっと下がったときに慌ててやめないよう、最初は「なくなっても平気なポイント」から始めましょう'
+        ],
+        assets: ['楽天・PayPay・Vポイント運用', '暮らしに役立つ株主優待', '月1,000円からの少額積立'],
+        assetNote: '「現金は1円も減らさず、ポイントだけで増やす練習をする」ところから始めれば、失敗という言葉自体がなくなります。',
+        advice: '今スマホに入っているポイントアプリを開いて、「ポイント運用」のメニューからまずは100ポイントだけ預けてみましょう！'
+      },
+      'DITO': {
+        code: 'DITO',
+        name: '気ままに楽しく貯める「おつり投資＆ポイント積立」タイプ',
+        group: 'コツコツ・見守りグループ',
+        color: '#e4ae3a',
+        gradient: 'from-[#e4ae3a] to-[#c49022]',
+        emoji: '🐈',
+        tagline: '「誰にも縛られず、日常のお買い物ついでに気ままにコツコツ未来の貯金を作る」',
+        topConclusion: {
+          icon: '🐾',
+          title: '「おつり自動投資アプリ」＆「ポイント運用」がいちばんおすすめ！',
+          summary: '難しいルールや計画に縛られず気ままに暮らしたいあなたには、普段の買い物のついでに自動で貯まって運用される「おつり投資」や「ポイント運用」がストレスなく続きます。',
+          highlightRow: 'point',
+          bullets: [
+            { label: '買い物のついでに自動積立', text: 'キャッシュレス決済の端数（おつり）が自動で投資信託に回るので手間いらずです。' },
+            { label: 'いつでも使えるポイント運用', text: 'ポイント運用なら「何年間も解約できない」といった縛りがなく、好きなときに使えます。' },
+            { label: 'プロにおまかせで安心', text: '少額からでも中身は世界中の資産に分散されているので、難しい勉強は必要ありません。' }
+          ]
+        },
+        methods: [
+          {
+            badge: '一番おすすめ',
+            title: '日常のついでに貯まる「おつり自動投資アプリ」',
+            what: '普段のキャッシュレス決済のおつり（例：380円のコーヒーを買ったら120円分）を、アプリが自動で集めて運用してくれる方法です。',
+            why: '難しいルールや計画を立てるのが苦手で、自分のペースで気ままに暮らしたい猫のようなあなたにぴったりの「ながら投資」だからです！',
+            how: '「トラノコ」などのスマホアプリに普段使うカードや電子マネーを連携するだけで、あとは普段通り生活するだけ。'
+          },
+          {
+            badge: '気分で選べる',
+            title: '好きなときに引き出せる「ポイント投資・少額ミニ株」',
+            what: 'お買い物ポイントを運用に回したり、気が向いたときだけ好きなブランドやカフェの株を1株だけ買ってみる方法です。',
+            why: '「何年間も絶対に解約できない」といった縛りがない方が、自由を愛するあなたの心にフィットします。',
+            how: 'PayPayや楽天などのポイント運用なら、使いたいときにいつでも1秒で通常ポイントに戻して使えます。'
+          }
+        ],
+        description: '難しいマニュアルや他人のアドバイスに縛られるのを嫌い、自分の心地よさと日常の楽しさを一番大切にできるタイプなので、勉強や管理がいらない「おつり自動投資」や「ポイント運用」が最も向いています。\n\n無理な勝負は決してしないため大怪我をすることがなく、普段の生活の延長で気づいたらお金が貯まっている仕組みを作るのが大正解です。',
+        strengths: [
+          '周りの熱狂やパニックに巻き込まれないマイペースな自立心',
+          '自分の違和感に従い、危ない橋は決して渡らない防御力',
+          'お金のことだけに縛られず、趣味や日常の楽しさを大切にできる'
+        ],
+        weaknesses: [
+          '毎日のチャート分析や経済ニュースの勉強が必要な「本格株式投資」は面倒になって続かないので不向き',
+          '「気がついたら貯金がゼロだった」を防ぐため、自動でおつりやポイントが貯まる仕組みに頼るのがコツです'
+        ],
+        assets: ['おつり自動投資アプリ', 'いつでも使えるポイント運用', '好きなブランドの1株投資'],
+        assetNote: '「勉強ゼロ・計画ゼロでも、買い物のついでに勝手に貯まって増える仕組み」を作るのがあなた流の賢いやり方です。',
+        advice: '普段使っているポイントアプリの「ポイント運用」をオンにするか、おつり投資アプリを入れて「ながら貯蓄」を始めましょう！'
+      }
+    };
+
+    // グループ定義（モーダル一覧表示用）
+    const TYPE_GROUPS = [
+      {
+        title: 'イケイケ・作戦家グループ (S + A)',
+        subtitle: 'しっかり調べて納得したら、大きなチャンスに前向きにチャレンジ！',
+        color: '#33a474',
+        bgClass: 'bg-teal-50 border-teal-200',
+        codes: ['SALG', 'SALO', 'SATG', 'SATO']
+      },
+      {
+        title: 'イケイケ・冒険家グループ (S + I)',
+        subtitle: '「これすごい！」という直感とワクワク感を信じて新しい波に乗る！',
+        color: '#88619a',
+        bgClass: 'bg-purple-50 border-purple-200',
+        codes: ['SILG', 'SILO', 'SITG', 'SITO']
+      },
+      {
+        title: 'コツコツ・設計士グループ (D + A)',
+        subtitle: '安全なやり方をきちんと調べて、失敗しにくいルートを堅実に歩む！',
+        color: '#4298b4',
+        bgClass: 'bg-sky-50 border-sky-200',
+        codes: ['DALG', 'DALO', 'DATG', 'DATO']
+      },
+      {
+        title: 'コツコツ・見守りグループ (D + I)',
+        subtitle: '難しいことは無理せず、自分の心地よいペースで安心をゆっくり育てる！',
+        color: '#e4ae3a',
+        bgClass: 'bg-amber-50 border-amber-200',
+        codes: ['DILG', 'DILO', 'DITG', 'DITO']
+      }
+    ];
+
+    /**
+     * 3. アプリケーション状態管理
+     */
+    let currentQuestionIndex = 0;
+    // answers[index] には -3, -2, -1, 0, 1, 2, 3 のいずれかを格納（3 = 強く同意する, -3 = 強く同意しない）
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lastCalculatedResult = null;
+
+    // 7段階ボタンの定義（左：同意する +3 〜 右：同意しない -3）
+    const LIKERT_SCALE = [
+      { value: 3,  size: 'w-11 h-11 sm:w-14 sm:h-14', type: 'btn-agree',    label: '強く同意する' },
+      { value: 2,  size: 'w-9 h-9 sm:w-11 sm:h-11',   type: 'btn-agree',    label: '同意する' },
+      { value: 1,  size: 'w-7 h-7 sm:w-9 sm:h-9',     type: 'btn-agree',    label: 'やや同意する' },
+      { value: 0,  size: 'w-6 h-6 sm:w-7 sm:h-7',     type: 'btn-neutral',  label: 'どちらともいえない' },
+      { value: -1, size: 'w-7 h-7 sm:w-9 sm:h-9',     type: 'btn-disagree', label: 'あまり同意しない' },
+      { value: -2, size: 'w-9 h-9 sm:w-11 sm:h-11',   type: 'btn-disagree', label: '同意しない' },
+      { value: -3, size: 'w-11 h-11 sm:w-14 sm:h-14', type: 'btn-disagree', label: '全く同意しない' }
+    ];
+
+    /**
+     * 4. 画面遷移・UI制御関数
+     */
+    function switchView(viewId) {
+      ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      switchView('view-home');
+    }
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      switchView('view-quiz');
+      renderQuestion();
+    }
+
+    /**
+     * 質問カードのレンダリング
+     */
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      const total = QUESTIONS.length;
+      const answeredCount = answers.filter(a => a !== null).length;
+      const progressPercent = Math.round((answeredCount / total) * 100);
+
+      // プログレスバー更新
+      document.getElementById('quiz-step-label').textContent = `質問 ${currentQuestionIndex + 1} / ${total}`;
+      document.getElementById('quiz-percent-label').textContent = `${progressPercent}% 完了`;
+      document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+      // 質問テキスト更新（アニメーション再トリガー）
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-fade-up');
+      void card.offsetWidth; // reflow
+      card.classList.add('animate-fade-up');
+
+      document.getElementById('question-badge').textContent = `Q${currentQuestionIndex + 1}`;
+      document.getElementById('question-text').textContent = q.text;
+
+      // 7段階ボタン生成
+      const optionsContainer = document.getElementById('likert-options');
+      optionsContainer.innerHTML = '';
+
+      LIKERT_SCALE.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.ariaLabel = item.label;
+        btn.title = item.label;
+        const isSelected = answers[currentQuestionIndex] === item.value;
+        btn.className = `likert-btn ${item.size} ${item.type} ${isSelected ? 'selected' : ''}`;
+        btn.onclick = () => selectAnswer(item.value);
+        optionsContainer.appendChild(btn);
+      });
+
+      // 前へ・次へボタン状態更新
+      const prevBtn = document.getElementById('btn-prev');
+      prevBtn.disabled = currentQuestionIndex === 0;
+
+      const nextBtn = document.getElementById('btn-next');
+      const nextBtnText = document.getElementById('btn-next-text');
+      nextBtn.disabled = answers[currentQuestionIndex] === null;
+
+      if (currentQuestionIndex === total - 1) {
+        nextBtnText.textContent = '診断結果を見る';
+        nextBtn.classList.remove('bg-slate-800', 'hover:bg-slate-900');
+        nextBtn.classList.add('bg-[#33a474]', 'hover:bg-[#2a8a61]');
+      } else {
+        nextBtnText.textContent = '次の質問へ';
+        nextBtn.classList.remove('bg-[#33a474]', 'hover:bg-[#2a8a61]');
+        nextBtn.classList.add('bg-slate-800', 'hover:bg-slate-900');
+      }
+    }
+
+    /**
+     * 回答選択時の処理（選択後、自動で次の質問へスムーズに遷移）
+     */
+    function selectAnswer(value) {
+      answers[currentQuestionIndex] = value;
+      renderQuestion();
+
+      // 最後の質問以外は少し間を置いて自動進行
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        setTimeout(() => {
+          // 連打防止のため現在の回答が入っていることを確認
+          if (answers[currentQuestionIndex] !== null && currentQuestionIndex < QUESTIONS.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+          }
+        }, 260);
+      } else {
+        // 最終問題回答時はプログレスバーを100%に更新
+        document.getElementById('quiz-percent-label').textContent = '100% 完了';
+        document.getElementById('quiz-progress-bar').style.width = '100%';
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentQuestionIndex] === null) return;
+
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        calculateAndShowResult();
+      }
+    }
+
+    /**
+     * 5. スコア集計と結果算出ロジック
+     */
+    function calculateAndShowResult() {
+      // 各軸のスコア集計（最大 +12 〜 最小 -12）
+      const scores = { SD: 0, AI: 0, LT: 0, GO: 0 };
+      const maxPerAxis = { SD: 0, AI: 0, LT: 0, GO: 0 };
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = answers[idx] !== null ? answers[idx] : 0;
+        scores[q.axis] += ans * q.direction;
+        maxPerAxis[q.axis] += 3; // 1問あたりの最大絶対値3
+      });
+
+      // 各軸のパーセンテージ計算（同点時は左側の指標を51%として判定）
+      function calcAxisPercent(rawScore, maxVal) {
+        // rawScore: -12 ~ +12 -> 0% ~ 100% にマッピング
+        let leftPct = Math.round(((rawScore + maxVal) / (maxVal * 2)) * 100);
+        if (leftPct === 50) {
+          leftPct = rawScore >= 0 ? 51 : 49;
+        }
+        // 極端な0%や100%を避けつつリアルな数値に（3%〜97%にクランプ）
+        leftPct = Math.max(4, Math.min(96, leftPct));
+        return {
+          left: leftPct,
+          right: 100 - leftPct
+        };
+      }
+
+      const pctSD = calcAxisPercent(scores.SD, maxPerAxis.SD);
+      const pctAI = calcAxisPercent(scores.AI, maxPerAxis.AI);
+      const pctLT = calcAxisPercent(scores.LT, maxPerAxis.LT);
+      const pctGO = calcAxisPercent(scores.GO, maxPerAxis.GO);
+
+      const letter1 = pctSD.left >= 50 ? 'S' : 'D';
+      const letter2 = pctAI.left >= 50 ? 'A' : 'I';
+      const letter3 = pctLT.left >= 50 ? 'L' : 'T';
+      const letter4 = pctGO.left >= 50 ? 'G' : 'O';
+
+      const typeCode = `${letter1}${letter2}${letter3}${letter4}`;
+
+      lastCalculatedResult = {
+        code: typeCode,
+        percentages: { SD: pctSD, AI: pctAI, LT: pctLT, GO: pctGO }
+      };
+
+      renderResultView(typeCode, lastCalculatedResult.percentages);
+      switchView('view-result');
+    }
+
+    /**
+     * 診断結果画面のレンダリング（一覧モーダルからの直接閲覧にも対応）
+     */
+    function renderResultView(typeCode, percentages = null) {
+      const profile = TYPE_PROFILES[typeCode];
+      if (!profile) return;
+
+      // 一覧から直接開いた場合のデフォルト表示用パーセンテージ
+      if (!percentages) {
+        percentages = {
+          SD: typeCode[0] === 'S' ? { left: 74, right: 26 } : { left: 26, right: 74 },
+          AI: typeCode[1] === 'A' ? { left: 72, right: 28 } : { left: 28, right: 72 },
+          LT: typeCode[2] === 'L' ? { left: 76, right: 24 } : { left: 24, right: 76 },
+          GO: typeCode[3] === 'G' ? { left: 70, right: 30 } : { left: 30, right: 70 }
+        };
+      }
+
+      lastCalculatedResult = { code: typeCode, percentages };
+
+      // ヒーローバナー更新
+      const banner = document.getElementById('result-banner');
+      banner.className = `p-6 sm:p-10 text-white relative overflow-hidden bg-gradient-to-r ${profile.gradient}`;
+
+      document.getElementById('result-emoji').textContent = profile.emoji;
+      document.getElementById('result-code-badge').textContent = profile.code;
+      document.getElementById('result-group-label').textContent = profile.group;
+      document.getElementById('result-name').textContent = profile.name;
+      document.getElementById('result-code').textContent = profile.code;
+      document.getElementById('result-tagline').textContent = profile.tagline;
+
+      // ★最上部「あなたに向いてる投資はこれ！」カードの更新
+      if (profile.topConclusion) {
+        document.getElementById('top-conclusion-code').textContent = `${profile.code}タイプの結論`;
+        document.getElementById('top-conclusion-icon').textContent = profile.topConclusion.icon;
+        document.getElementById('top-conclusion-title').textContent = profile.topConclusion.title;
+        document.getElementById('top-conclusion-summary').textContent = profile.topConclusion.summary;
+
+        const bulletsContainer = document.getElementById('top-conclusion-bullets');
+        bulletsContainer.innerHTML = profile.topConclusion.bullets.map(b => `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="font-extrabold text-slate-800 text-xs sm:text-sm mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check text-[#33a474]"></i>
+              <span>${b.label}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${b.text}</p>
+          </div>
+        `).join('');
+
+        // 比較表のハイライト更新
+        ['trust', 'dividend', 'point', 'robo'].forEach(key => {
+          const row = document.getElementById(`compare-row-${key}`);
+          const badge = document.getElementById(`badge-row-${key}`);
+          if (row && badge) {
+            if (key === profile.topConclusion.highlightRow) {
+              row.classList.add('bg-teal-50/60');
+              badge.classList.remove('hidden');
+            } else {
+              row.classList.remove('bg-teal-50/60');
+              badge.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      // 4つの指標バー生成
+      const barsConfig = [
+        {
+          title: '攻めか守りか',
+          leftLabel: 'イケイケ挑戦 (S)',
+          rightLabel: 'コツコツ安心 (D)',
+          leftPct: percentages.SD.left,
+          rightPct: percentages.SD.right,
+          color: '#33a474'
+        },
+        {
+          title: '選び方のクセ',
+          leftLabel: 'じっくり下調べ (A)',
+          rightLabel: 'ピンとくる直感 (I)',
+          leftPct: percentages.AI.left,
+          rightPct: percentages.AI.right,
+          color: '#e4ae3a'
+        },
+        {
+          title: '待つ時間',
+          leftLabel: 'のんびり長期 (L)',
+          rightLabel: 'サクッと短期 (T)',
+          leftPct: percentages.LT.left,
+          rightPct: percentages.LT.right,
+          color: '#4298b4'
+        },
+        {
+          title: '進め方',
+          leftLabel: 'みんなで相談 (G)',
+          rightLabel: 'マイペース独学 (O)',
+          leftPct: percentages.GO.left,
+          rightPct: percentages.GO.right,
+          color: '#88619a'
+        }
+      ];
+
+      const barsContainer = document.getElementById('result-bars-container');
+      barsContainer.innerHTML = '';
+
+      barsConfig.forEach(bar => {
+        const isLeftDominant = bar.leftPct >= 50;
+        const dominantPct = isLeftDominant ? bar.leftPct : bar.rightPct;
+
+        const barHtml = `
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+              <span class="${isLeftDominant ? 'text-slate-900 font-extrabold' : 'text-slate-400'}">
+                ${bar.leftLabel} <span class="ml-1" style="${isLeftDominant ? `color:${bar.color}` : ''}">${bar.leftPct}%</span>
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">${bar.title}</span>
+              <span class="${!isLeftDominant ? 'text-slate-900 font-extrabold' : 'text-slate-400'}">
+                <span class="mr-1" style="${!isLeftDominant ? `color:${bar.color}` : ''}">${bar.rightPct}%</span> ${bar.rightLabel}
+              </span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex items-center relative">
+              <div class="h-full rounded-full transition-all duration-700"
+                   style="width: ${dominantPct}%; background-color: ${bar.color}; margin-left: ${isLeftDominant ? '0' : 'auto'};">
+              </div>
+            </div>
+          </div>
+        `;
+        barsContainer.insertAdjacentHTML('beforeend', barHtml);
+      });
+
+      // おすすめ投資方法カードの生成
+      const methodsContainer = document.getElementById('result-methods-container');
+      methodsContainer.innerHTML = profile.methods.map((m, idx) => `
+        <div class="rounded-2xl p-5 sm:p-6 border border-slate-200/80 bg-slate-50/70 hover:bg-white transition-colors">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold text-white" style="background-color: ${idx === 0 ? profile.color : '#64748b'};">
+              ${m.badge}
+            </span>
+            <h3 class="text-base sm:text-lg font-black text-slate-800">
+              ${m.title}
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs sm:text-sm">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-100">
+              <span class="block text-[11px] font-extrabold text-slate-400 mb-1"><i class="fa-solid fa-circle-question text-[#4298b4] mr-1"></i>どんな投資方法？</span>
+              <p class="text-slate-700 leading-relaxed">${m.what}</p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-100">
+              <span class="block text-[11px] font-extrabold text-slate-400 mb-1"><i class="fa-solid fa-heart text-[#33a474] mr-1"></i>なぜあなたに向いてる？</span>
+              <p class="text-slate-700 leading-relaxed">${m.why}</p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-100">
+              <span class="block text-[11px] font-extrabold text-slate-400 mb-1"><i class="fa-solid fa-rocket text-[#e4ae3a] mr-1"></i>少額からの始め方</span>
+              <p class="text-slate-700 leading-relaxed">${m.how}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // 詳細テキスト・リスト更新
+      document.getElementById('result-description').textContent = profile.description;
+
+      const strengthsList = document.getElementById('result-strengths');
+      strengthsList.innerHTML = profile.strengths.map(s => `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-check text-[#33a474] mt-1 shrink-0 text-xs"></i>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      const weaknessesList = document.getElementById('result-weaknesses');
+      weaknessesList.innerHTML = profile.weaknesses.map(w => `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation text-[#88619a] mt-1 shrink-0 text-xs"></i>
+          <span>${w}</span>
+        </li>
+      `).join('');
+
+      const assetsContainer = document.getElementById('result-assets');
+      assetsContainer.innerHTML = profile.assets.map(asset => `
+        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200/70">
+          ${asset}
+        </span>
+      `).join('');
+
+      document.getElementById('result-asset-note').textContent = profile.assetNote;
+      document.getElementById('result-advice').textContent = profile.advice;
+    }
+
+    /**
+     * 6. 全16タイプ図鑑モーダル制御
+     */
+    function openAllTypesModal() {
+      const container = document.getElementById('all-types-container');
+      container.innerHTML = '';
+
+      TYPE_GROUPS.forEach(group => {
+        const cardsHtml = group.codes.map(code => {
+          const p = TYPE_PROFILES[code];
+          return `
+            <button onclick="selectTypeFromModal('${code}')" class="text-left bg-white hover:bg-slate-50 rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 group">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-inner" style="background-color: ${p.color}15;">
+                ${p.emoji}
+              </div>
+              <div class="min-w-0 flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-black px-2 py-0.5 rounded-md text-white" style="background-color: ${p.color};">${p.code}</span>
+                  <span class="text-[11px] font-bold text-slate-400 truncate">詳細を見る →</span>
+                </div>
+                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base group-hover:text-[#33a474] transition-colors truncate">
+                  ${p.name}
+                </h4>
+                <p class="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                  ${p.tagline.replace(/[「」]/g, '')}
+                </p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const sectionHtml = `
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3 pb-2 border-b border-slate-100">
+              <h3 class="font-extrabold text-base flex items-center gap-2" style="color: ${group.color};">
+                <span class="w-3 h-3 rounded-full" style="background-color: ${group.color};"></span>
+                ${group.title}
+              </h3>
+              <span class="text-xs text-slate-400 font-medium">${group.subtitle}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', sectionHtml);
+      });
+
+      document.getElementById('modal-all-types').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllTypesModal() {
+      document.getElementById('modal-all-types').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function selectTypeFromModal(code) {
+      closeAllTypesModal();
+      renderResultView(code, null);
+      switchView('view-result');
+    }
+
+    // モーダル外クリックで閉じる
+    const allTypesModalEl = document.getElementById('modal-all-types');
+    if (allTypesModalEl) {
+      allTypesModalEl.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeAllTypesModal();
+        }
+      });
+    }
+
+    /**
+     * 7. 結果のクリップボードコピー＆シェア機能（誰でも簡単に共有可能）
+     */
+    function shareSite() {
+      const shareData = {
+        title: '16投資タイプ診断｜あなたに向いてる投資はこれ！',
+        text: '投資の知識ゼロでOK！16の質問に答えるだけで、あなたに向いてる投資方法（投資信託・株主優待・ポイント運用など）がわかる無料診断サイト',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        copyTextFallback(`${shareData.title}\n${shareData.text}\n${shareData.url}`, 'サイトのリンクと紹介文をコピーしました！友だちに貼り付けて送れます');
+      }
+    }
+
+    function shareResult() {
+      if (!lastCalculatedResult) return;
+      const profile = TYPE_PROFILES[lastCalculatedResult.code];
+      const topTitle = profile.topConclusion ? profile.topConclusion.title : profile.name;
+
+      const shareText = [
+        `【16投資タイプ診断】`,
+        `私に向いてる投資は…`,
+        `「${topTitle}」(${profile.code}) ${profile.emoji}`,
+        ``,
+        `投資の知識ゼロでも16問でわかる無料診断やってみたよ！`,
+        `#16投資タイプ診断 #投資初心者 #投資信託`
+      ].join('\n');
+
+      if (navigator.share) {
+        navigator.share({
+          title: '16投資タイプ診断の結果',
+          text: shareText,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        copyTextFallback(`${shareText}\n${window.location.href}`, '診断結果とリンクをコピーしました！LINEやSNSに貼り付けてシェアできます');
+      }
+    }
+
+    function copyResultToClipboard() {
+      if (!lastCalculatedResult) return;
+      const profile = TYPE_PROFILES[lastCalculatedResult.code];
+      const pct = lastCalculatedResult.percentages;
+      const topTitle = profile.topConclusion ? profile.topConclusion.title : (profile.methods && profile.methods[0] ? profile.methods[0].title : '');
+
+      const shareText = [
+        `【投資はじめてさんの16タイプ診断】`,
+        `私に向いてる投資はこれ！`,
+        `✨ ${topTitle}`,
+        `タイプ：${profile.name} (${profile.code}) ${profile.emoji}`,
+        ``,
+        `📊 お金の性格バランス：`,
+        `・イケイケ挑戦(S) ${pct.SD.left}% / コツコツ安心(D) ${pct.SD.right}%`,
+        `・じっくり下調べ(A) ${pct.AI.left}% / ピンとくる直感(I) ${pct.AI.right}%`,
+        `・のんびり長期(L) ${pct.LT.left}% / サクッと短期(T) ${pct.LT.right}%`,
+        `・みんなで相談(G) ${pct.GO.left}% / マイペース独学(O) ${pct.GO.right}%`,
+        `#16投資タイプ診断 #投資初心者`
+      ].join('\n');
+
+      copyTextFallback(shareText, '診断結果をクリップボードにコピーしました！');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('コピーに失敗しました。手動で選択してコピーしてください。');
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    /**
+     * 8. QRコード生成・表示・画像保存機能
+     */
+    function getShareableUrl(mode) {
+      try {
+        const baseUrl = window.location.href.split('#')[0].split('?')[0];
+        // 公開サーバー（http/https）かつプレビュー用srcdocでない場合
+        if ((baseUrl.startsWith('http://') || baseUrl.startsWith('https://')) && !window.location.href.includes('srcdoc')) {
+          if (mode === 'result' && lastCalculatedResult) {
+            return `${baseUrl}?type=${encodeURIComponent(lastCalculatedResult.code)}`;
+          }
+          return baseUrl;
+        }
+      } catch (e) {}
+      return window.location.href;
+    }
+
+    function renderQrCodeImage(urlText) {
+      const container = document.getElementById('qrcode-canvas-container');
+      container.innerHTML = '';
+      if (!urlText) return;
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(container, {
+          text: urlText,
+          width: 200,
+          height: 200,
+          colorDark: '#1e293b',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        container.innerHTML = '<p class="text-xs text-rose-500 p-4">QRコードの生成に失敗しました</p>';
+      }
+    }
+
+    function updateQrFromInput() {
+      const val = document.getElementById('qr-url-input').value.trim();
+      const warningEl = document.getElementById('qr-preview-warning');
+      if (val.startsWith('http://') || val.startsWith('https://')) {
+        warningEl.classList.add('hidden');
+      } else {
+        warningEl.classList.remove('hidden');
+      }
+      renderQrCodeImage(val || 'https://example.com');
+    }
+
+    function openQrModal(mode = 'site') {
+      const targetUrl = getShareableUrl(mode);
+      const titleEl = document.getElementById('qr-modal-title');
+      const subtitleEl = document.getElementById('qr-modal-subtitle');
+      const warningEl = document.getElementById('qr-preview-warning');
+
+      if (mode === 'result' && lastCalculatedResult) {
+        const profile = TYPE_PROFILES[lastCalculatedResult.code];
+        titleEl.textContent = `診断結果（${profile.code}）のQRコード`;
+        subtitleEl.textContent = `友だちのスマホで読み取ると、あなたの診断結果「${profile.name}」を直接見てもらえます！`;
+      } else {
+        titleEl.textContent = 'QRコードでみんなに共有';
+        subtitleEl.textContent = 'スマホのカメラで読み取ると、すぐに「16投資タイプ診断」を開けます！';
+      }
+
+      const isPublicHttp = (targetUrl.startsWith('http://') || targetUrl.startsWith('https://')) && !targetUrl.includes('srcdoc');
+      if (isPublicHttp) {
+        warningEl.classList.add('hidden');
+      } else {
+        warningEl.classList.remove('hidden');
+      }
+
+      document.getElementById('qr-url-input').value = targetUrl;
+      renderQrCodeImage(targetUrl);
+
+      document.getElementById('modal-qr').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQrModal() {
+      document.getElementById('modal-qr').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyQrUrl() {
+      const url = document.getElementById('qr-url-input').value;
+      copyTextFallback(url, 'QRコードのURLをコピーしました！');
+    }
+
+    function downloadQrImage() {
+      const container = document.getElementById('qrcode-canvas-container');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+
+      let dataUrl = '';
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+
+      if (!dataUrl) {
+        showToast('画像の保存に対応していない環境です');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = 'invest-type-16-qrcode.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('QRコード画像を保存しました！');
+    }
+
+    // QRモーダル外クリックで閉じる
+    const qrModalEl = document.getElementById('modal-qr');
+    if (qrModalEl) {
+      qrModalEl.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeQrModal();
+        }
+      });
+    }
+
+    // URLパラメータ（?type=SALG など）でアクセスされた場合は直接その診断結果を表示
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const sharedType = params.get('type');
+        if (sharedType && TYPE_PROFILES[sharedType.toUpperCase()]) {
+          renderResultView(sharedType.toUpperCase(), null);
+          switchView('view-result');
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
