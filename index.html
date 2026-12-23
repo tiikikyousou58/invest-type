@@ -376,10 +376,10 @@
             </span>
             <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-table-list text-[#4298b4]"></i>
-              「投資信託」とほかの代表的な選択肢を比べてみよう
+              「国債」「株式」「債券」「投資信託」を比べてみよう
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">
-              自分の性格や目的に合わせて、ほかの方法と比べると違いがスッキリわかります。
+              それぞれの特徴や向いている人を比べると、自分に合った選び方がスッキリわかります。
             </p>
           </div>
 
@@ -387,12 +387,45 @@
             <table class="w-full text-left border-collapse min-w-[560px]">
               <thead>
                 <tr class="border-b-2 border-slate-200 text-xs font-extrabold text-slate-500 bg-slate-50">
-                  <th class="py-3 px-4 rounded-tl-xl">投資方法</th>
+                  <th class="py-3 px-4 rounded-tl-xl">投資の種類</th>
                   <th class="py-3 px-4">特徴・向いている人</th>
                   <th class="py-3 px-4 rounded-tr-xl">気をつけたいポイント</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                <tr id="compare-row-govbond" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#e4ae3a]"></span>
+                      国債
+                    </span>
+                    <span id="badge-row-govbond" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">日本などの「国」にお金を貸して利息をもらう仕組み。元本割れせず、とにかく安全に守りたい人に◎</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">安全性が高いぶん、大きくお金を増やすことはできない</td>
+                </tr>
+                <tr id="compare-row-stock" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#88619a]"></span>
+                      株式
+                    </span>
+                    <span id="badge-row-stock" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-purple-100 text-purple-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">好きな会社や伸びそうな会社を応援する仕組み。値上がり益・配当金・株主優待を楽しみたい人に◎</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">値動きが大きく、会社ごとの業績やニュースを見る必要がある</td>
+                </tr>
+                <tr id="compare-row-bond" class="transition-colors hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#4298b4]"></span>
+                      債券（社債など）
+                    </span>
+                    <span id="badge-row-bond" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-sky-100 text-sky-800 rounded-full">あなた向き!</span>
+                  </td>
+                  <td class="py-3.5 px-4 leading-relaxed">企業や自治体にお金を貸して、決まった利息と満期のお金を受け取る仕組み。預金より少し高い利息をコツコツ狙いたい人に◎</td>
+                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">途中で解約すると元本割れすることがあり、発行元の信用力も大切</td>
+                </tr>
                 <tr id="compare-row-trust" class="transition-colors hover:bg-slate-50/80">
                   <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
                     <span class="inline-flex items-center gap-1.5">
@@ -401,41 +434,8 @@
                     </span>
                     <span id="badge-row-trust" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-teal-100 text-teal-800 rounded-full">あなた向き!</span>
                   </td>
-                  <td class="py-3.5 px-4 leading-relaxed">ほったらかしで広く分散したい人、はじめての人に◎（プロにおまかせ・月数百円〜OK）</td>
+                  <td class="py-3.5 px-4 leading-relaxed">プロにおまかせで世界中の株式や債券にまるごと分散できる仕組み。ほったらかし・少額（月数百円〜）で始めたい人に◎</td>
                   <td class="py-3.5 px-4 text-slate-500 leading-relaxed">すぐに大きく増えるものではなく、長い目でコツコツ育てるもの</td>
-                </tr>
-                <tr id="compare-row-dividend" class="transition-colors hover:bg-slate-50/80">
-                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#4298b4]"></span>
-                      株主優待・高配当株
-                    </span>
-                    <span id="badge-row-dividend" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-sky-100 text-sky-800 rounded-full">あなた向き!</span>
-                  </td>
-                  <td class="py-3.5 px-4 leading-relaxed">買い物券や割引、お小遣い感覚の配当を楽しみたい人</td>
-                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">会社ごとの業績や株価の動きをある程度見る必要がある</td>
-                </tr>
-                <tr id="compare-row-point" class="transition-colors hover:bg-slate-50/80">
-                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#e4ae3a]"></span>
-                      ポイント運用
-                    </span>
-                    <span id="badge-row-point" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 rounded-full">あなた向き!</span>
-                  </td>
-                  <td class="py-3.5 px-4 leading-relaxed">現金を減らさず、まずは値動きの感覚に慣れたい人</td>
-                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">使えるポイントの種類が限られたり、大きく増やすには限界がある</td>
-                </tr>
-                <tr id="compare-row-robo" class="transition-colors hover:bg-slate-50/80">
-                  <td class="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#88619a]"></span>
-                      ロボアド・テーマ投資
-                    </span>
-                    <span id="badge-row-robo" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-extrabold bg-purple-100 text-purple-800 rounded-full">あなた向き!</span>
-                  </td>
-                  <td class="py-3.5 px-4 leading-relaxed">AIに全部まかせたい人、AIや環境など好きな分野を応援したい人</td>
-                  <td class="py-3.5 px-4 text-slate-500 leading-relaxed">通常の投資信託より手数料が少し高めになる場合がある</td>
                 </tr>
               </tbody>
             </table>
@@ -680,6 +680,15 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
+          <button onclick="downloadQrImage()" class="flex-1 px-4 py-3 rounded-xl bg-[#33a474] hover:bg-[#2a8a61] text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-download"></i>
+            <span>QR画像を保存</span>
+          </button>
+          <button onclick="closeQrModal()" class="flex-1 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">
+            閉じる
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -884,13 +893,13 @@
         tagline: '「流行りに流されず、自分の目で調べた『本当にお得な実力派企業』を長く応援する」',
         topConclusion: {
           icon: '🏢',
-          title: '「投資信託」を土台にしつつ、「1株からの個別株投資」がおすすめ！',
-          summary: 'まずは投資信託で世界中の企業に広く分散しつつ、自分でしっかり調べて「この会社は実力がある！」と納得した企業の株を1株ずつ買い集めるスタイルが最高にハマります。',
-          highlightRow: 'trust',
+          title: 'まずは「株式（1株からの応援・個別株投資）」＆「投資信託」がおすすめ！',
+          summary: '自分でしっかり調べて「この会社は実力がある！」と納得した企業の株式を1株ずつ買い集めつつ、土台として投資信託も組み合わせるスタイルが最高にハマります。',
+          highlightRow: 'stock',
           bullets: [
+            { label: '1株（数千円）から買える株式', text: '今はネット証券の「1株投資（ミニ株）」を使えば、数千円から有名企業の株主になれます。' },
             { label: '投資信託で安心の土台', text: '資産の半分は「全世界株式の投資信託」にまかせておくことで、気持ちに余裕が持てます。' },
-            { label: '1株（数千円）から買える', text: '今はネット証券の「1株投資（ミニ株）」を使えば、数千円から有名企業の株主になれます。' },
-            { label: '調べる楽しさが活きる', text: '流行りに流されず自分の目で選んだ会社が成長する喜びをじっくり味わえます。' }
+            { label: '調べる楽しさが活きる', text: '流行りに流されず自分の目で選んだ株式が成長する喜びをじっくり味わえます。' }
           ]
         },
         methods: [
@@ -933,12 +942,12 @@
         tagline: '「世の中のニュースと数字の変化にパッと反応し、短いサイクルでチャンスを掴む」',
         topConclusion: {
           icon: '⚡',
-          title: 'まずは「ポイント運用」＆「1株からのミニ株投資」がいちばんおすすめ！',
-          summary: '何年もじっと待つよりも、世の中のニュースや値動きを見て早めに結果を出したいタイプなので、まずは現金が減らないポイント運用や1万円以内のミニ株から始めるのがベストです。',
-          highlightRow: 'point',
+          title: 'まずは「株式（1株からのミニ株）」＆「ポイント運用」がおすすめ！',
+          summary: '何年もじっと待つよりも、世の中のニュースや値動きを見て早めに結果を出したいタイプなので、話題の企業の株式を数千円（1株）から試すスタイルがぴったりです。',
+          highlightRow: 'stock',
           bullets: [
+            { label: '1株投資で少額スタート', text: '話題の会社の株式を数千円だけ買い、少し増えたら利益を確定する練習ができます。' },
             { label: 'ポイント運用で練習', text: 'PayPayや楽天などのポイント運用なら、現金を減らす心配なく値動きのタイミングを楽しめます。' },
-            { label: '1株投資で少額スタート', text: '話題の会社の株を数千円だけ買い、少し増えたら利益を確定する練習ができます。' },
             { label: 'お小遣い枠で安全に', text: '生活費とは完全に分けた「お小遣い枠」だけで遊ぶルールにすると安心して楽しめます。' }
           ]
         },
@@ -982,13 +991,13 @@
         tagline: '「誰の意見にも惑わされず、自分で決めた数字のルール通りに淡々と利益を積み上げる」',
         topConclusion: {
           icon: '🤖',
-          title: '「ロボアドバイザー（AI自動運用）」＆「ルール決めの1株投資」がおすすめ！',
-          summary: '感情に左右されず仕組み通りに運用するのが得意なあなたには、AIが自動で資産配分を調整してくれるロボアドバイザーや、予約注文を使ったルール投資がぴったりです。',
-          highlightRow: 'robo',
+          title: '「投資信託（インデックス積立）」＆「ルール決めの株式投資」がおすすめ！',
+          summary: '感情に左右されず仕組み通りに運用するのが得意なあなたには、AIやシステム通りに自動で分散してくれる投資信託の積立や、予約注文を使ったルール投資がぴったりです。',
+          highlightRow: 'trust',
           bullets: [
-            { label: 'AIにおまかせできる', text: 'ロボアドバイザーなら感情を挟まず、システム通りに世界中の資産へ自動分散してくれます。' },
-            { label: '予約注文でほったらかし', text: 'ネット証券の自動売買注文を使えば「＋10%で売る」などルール通りに動けます。' },
-            { label: '投資信託との併用も◎', text: '手数料を抑えたい場合は、インデックス投資信託の毎月自動積立も相性バツグンです。' }
+            { label: '投資信託で自動分散', text: '感情を挟まずシステム通りに世界中の株式や債券へ自動分散してくれる投資信託が相性◎です。' },
+            { label: '予約注文でほったらかし', text: 'ネット証券の自動売買注文を使えば「＋10%で売る」などルール通りに株式を売買できます。' },
+            { label: '債券を組み合わせて安定化', text: '値動きを抑えたいときは、債券を含んだバランス型の投資信託を選ぶのも賢い方法です。' }
           ]
         },
         methods: [
@@ -1033,12 +1042,12 @@
         tagline: '「『このサービス大好き！未来を変える！』というワクワク感を信じて長く応援する」',
         topConclusion: {
           icon: '💖',
-          title: '「投資信託（つみたて）」＋「大好きな会社の1株（推し株）投資」がおすすめ！',
-          summary: '難しい数字よりも「この会社大好き！応援したい！」という気持ちを大切にできるあなたには、王道の投資信託で土台を作りつつ、好きな企業の株を1株ずつ応援買いする方法がぴったりです。',
-          highlightRow: 'trust',
+          title: '「株式（大好きな会社の1株・推し株投資）」＋「投資信託」がおすすめ！',
+          summary: '難しい数字よりも「この会社大好き！応援したい！」という気持ちを大切にできるあなたには、好きな企業の株式を1株ずつ応援買いしつつ、王道の投資信託で土台を作る方法がぴったりです。',
+          highlightRow: 'stock',
           bullets: [
+            { label: '好きな会社の株式を1株応援', text: '普段使っているカフェやアプリ、ゲーム会社の株式を数千円から買って応援できます。' },
             { label: '投資信託で安心ベース', text: 'まずは月数千円の投資信託で、世界中の会社にまるごと分散して安心感を作ります。' },
-            { label: '好きな会社を1株応援', text: '普段使っているカフェやアプリ、ゲーム会社の株を数千円から買って応援できます。' },
             { label: '楽しみながら続けられる', text: '自分が応援している会社の新商品やニュースを見るのが楽しくなり、自然と知識がつきます。' }
           ]
         },
@@ -1084,11 +1093,11 @@
           icon: '🌱',
           title: '「未来テーマ型の投資信託（少額積立）」がいちばんおすすめ！',
           summary: '世間の流行に流されず「10年後はこれが伸びる！」という直感を信じてのんびり待てるあなたには、次世代テクノロジーや新興国などにまとめて投資できる投資信託の積立が向いています。',
-          highlightRow: 'robo',
+          highlightRow: 'trust',
           bullets: [
             { label: 'テーマ丸ごと分散投資', text: '1社だけでなく「AI」「宇宙」「新興国」など分野まるごとに分散できる投資信託が安心です。' },
             { label: 'ほったらかしでOK', text: '毎月数千円の自動積立に設定すれば、毎日のニュースを気にせず数年単位で育てられます。' },
-            { label: '全世界株との組み合わせ', text: '王道の全世界株式の投資信託をベースにすると、さらに安心して未来の種まきができます。' }
+            { label: '全世界株式との組み合わせ', text: '王道の全世界株式の投資信託をベースにすると、さらに安心して未来の種まきができます。' }
           ]
         },
         methods: [
@@ -1131,13 +1140,13 @@
         tagline: '「今話題のトレンドを肌感覚でキャッチ！軽やかなフットワークで波を乗りこなす」',
         topConclusion: {
           icon: '🎁',
-          title: 'まずは現金いらずの「ポイント運用・ポイント投資」がいちばんおすすめ！',
-          summary: '今話題のブームに軽やかに乗って楽しみたいあなたには、普段のお買い物で貯まったポイントをそのまま運用に回せる「ポイント運用」から始めるのが一番手軽で安全です。',
-          highlightRow: 'point',
+          title: 'まずは「投資信託（ポイント投資）」＆「人気の株式（1株）」がおすすめ！',
+          summary: '今話題のブームに軽やかに乗って楽しみたいあなたには、普段のお買い物ポイントから始められる投資信託や、人気企業の株式を1株だけ持つ方法が手軽で安全です。',
+          highlightRow: 'trust',
           bullets: [
-            { label: '現金ゼロで今すぐ体験', text: '楽天・PayPay・Vポイントなど、手持ちの100ポイントからスマホで1分で始められます。' },
-            { label: 'いつでも引き出せる', text: '「ちょっと増えた！」と思ったらすぐに通常ポイントに戻してお買い物に使える軽快さがあります。' },
-            { label: '慣れたら投資信託へ', text: 'ポイントで値動きに慣れたら、少額の投資信託積立にステップアップするとさらに安心です。' }
+            { label: 'ポイントから投資信託を体験', text: '楽天・PayPay・Vポイントなどを使えば、現金を減らさず100円から投資信託を始められます。' },
+            { label: '人気企業の株式を1株から', text: '話題のブランドや身近なお店の株式を数千円（1株）だけ買って値動きを楽しめます。' },
+            { label: '少額からステップアップ', text: '値動きの感覚に慣れたら、毎月の少額つみたて投資信託に切り替えるとさらに安心です。' }
           ]
         },
         methods: [
@@ -1180,12 +1189,12 @@
         tagline: '「難しいマニュアルはいらない！自分の直感とタイミングで自由に軽やかに動く」',
         topConclusion: {
           icon: '🪙',
-          title: '「おつり投資アプリ」＆「ポイント投資」がいちばんおすすめ！',
-          summary: '分厚い本を読んで計画を立てるのが苦手なあなたには、お買い物の端数（おつり）やポイントを自動で投資信託などに回してくれる「ながら投資」がストレスゼロでぴったりです。',
-          highlightRow: 'point',
+          title: '「投資信託（おつり・ポイント自動積立）」がいちばんおすすめ！',
+          summary: '分厚い本を読んで計画を立てるのが苦手なあなたには、お買い物の端数（おつり）やポイントを自動で投資信託に回してくれる「ながら投資」がストレスゼロでぴったりです。',
+          highlightRow: 'trust',
           bullets: [
             { label: '勉強ゼロでスタート', text: '普段の買い物の「おつり」やポイントを自動で運用してくれるので、難しい知識がいりません。' },
-            { label: '中身はプロの投資信託', text: '少額のおつりでも、中身は世界中の資産に分散された投資信託でしっかり運用されます。' },
+            { label: '中身はプロの投資信託', text: '少額のおつりでも、中身は世界中の株式や債券に分散された投資信託でしっかり運用されます。' },
             { label: 'お小遣い上限で安心', text: '「月5,000円まで」と上限だけ決めておけば、あとは直感のまま自由に楽しめます。' }
           ]
         },
@@ -1280,13 +1289,13 @@
         tagline: '「流行りに目もくれず、本当に丈夫で長持ちする『安心の優良企業』をじっくり選ぶ」',
         topConclusion: {
           icon: '💰',
-          title: '「日本の高配当株（1株ずつ）」＆「投資信託」の組み合わせがおすすめ！',
-          summary: '株価の上下でドキドキするよりも、毎年チャリンとお小遣い（配当金）が入ってくる安心感を好むあなたには、経営が安定した有名企業の株を1株ずつ持つ方法がぴったりです。',
-          highlightRow: 'dividend',
+          title: '「株式（日本の高配当株・1株ずつ）」＆「国債・債券」の組み合わせがおすすめ！',
+          summary: '株価の上下でドキドキするよりも、毎年チャリンとお小遣い（配当金や利息）が入ってくる安心感を好むあなたには、安定した企業の株式や国債・債券がぴったりです。',
+          highlightRow: 'stock',
           bullets: [
-            { label: '毎年お小遣いが届く', text: '銀行や通信会社などの安定した企業の株を持つと、年1〜2回の配当金が楽しめます。' },
-            { label: '1株から安全に分散', text: '最初から大金を使わず、1株（数千円）ずつ複数の優良企業に分けて買うと安心です。' },
-            { label: '投資信託との併用も◎', text: 'より手間を減らしたい場合は、配当重視の投資信託を選ぶのも賢い方法です。' }
+            { label: '毎年お小遣いが届く株式', text: '銀行や通信会社などの安定した企業の株式を持つと、年1〜2回の配当金が楽しめます。' },
+            { label: '国債・債券で鉄壁の守り', text: '減らしたくないお金は、日本国が保証する「個人向け国債」や大手企業の社債で守れます。' },
+            { label: '1株から安全に分散', text: '最初から大金を使わず、1株（数千円）ずつ複数の優良企業に分けて買うと安心です。' }
           ]
         },
         methods: [
@@ -1329,13 +1338,13 @@
         tagline: '「損をするのは絶対イヤ！だからこそお得な優待や安全性の高い仕組みを賢く選ぶ」',
         topConclusion: {
           icon: '🛍️',
-          title: '「身近な企業の株主優待」＆「バランス型投資信託」がおすすめ！',
-          summary: 'スーパーや飲食店など普段よく使うお店の「株主優待（お買い物券や商品）」や、値動きが穏やかな「バランス型投資信託」なら、生活のお得感と安心感を両立できます。',
-          highlightRow: 'dividend',
+          title: '「債券（社債・債券ファンド）」＆「株主優待がもらえる株式」がおすすめ！',
+          summary: '値動きが穏やかな「債券」や、スーパー・飲食店など普段よく使うお店の「株主優待（株式）」を組み合わせることで、生活のお得感と安心感を両立できます。',
+          highlightRow: 'bond',
           bullets: [
-            { label: '生活がお得になる優待', text: '食事券や日用品が届く株主優待なら、株価の小さな上下を気にせず楽しく続けられます。' },
-            { label: '値動きが穏やかな投資信託', text: '株だけでなく安全な「債券」も混ぜたバランス型投資信託なら、値下がり幅を抑えられます。' },
-            { label: 'まずはポイント運用から', text: '現金が減るのが不安な場合は、お買い物ポイントの運用から慣れるのもおすすめです。' }
+            { label: '債券で値動きをマイルドに', text: '株式よりも値動きが穏やかで、決まった利息を受け取れる「債券」や債券多めの投資信託が安心です。' },
+            { label: '生活がお得になる株式優待', text: '食事券や日用品が届く株主優待なら、株価の小さな上下を気にせず楽しく続けられます。' },
+            { label: 'バランス型投資信託も◎', text: '債券と株式をプロが半分ずつ混ぜてくれるバランス型の投資信託も相性バツグンです。' }
           ]
         },
         methods: [
@@ -1378,13 +1387,13 @@
         tagline: '「感情に流されず、一番リスクの低い安全な置き場所を組み合わせてコツコツ守る」',
         topConclusion: {
           icon: '🔒',
-          title: 'まずは「ポイント運用」＋「元本保証の個人向け国債・定期預金」がおすすめ！',
-          summary: '「大切なお金を1円でも減らしたくない！」という堅実なあなたには、まず現金が減らないポイント運用で投資に慣れつつ、貯金は元本保証の国債や高金利ネット銀行で守る方法がベストです。',
-          highlightRow: 'point',
+          title: 'まずは「国債（個人向け国債）」＆「債券」から始めるのがいちばんおすすめ！',
+          summary: '「大切なお金を1円でも減らしたくない！」という鉄壁の守り重視のあなたには、日本国が元本を保証してくれる「個人向け国債」や安全性の高い「債券」が最も安心です。',
+          highlightRow: 'govbond',
           bullets: [
-            { label: 'ポイント運用なら元本ゼロ', text: 'お買い物で貯まったポイントだけを使うので、自分のお財布が傷む心配がありません。' },
-            { label: '国債は元本割れなし', text: '日本国が発行する「個人向け国債」なら、1年経てばいつでも元本保証で解約できます。' },
-            { label: '慣れてきたら月1,000円積立', text: '仕組みに納得できたら、バランス型の投資信託を月1,000円だけ試してみましょう。' }
+            { label: '国債は元本割れなし', text: '日本国が発行する「個人向け国債（変動10年）」なら、1年経てばいつでも元本保証で解約できます。' },
+            { label: '銀行預金より高い利息', text: '国債や大手企業の債券（社債）なら、普通預金に置きっぱなしにするより高い利息が期待できます。' },
+            { label: '慣れたら投資信託を少額で', text: '仕組みに納得できたら、債券中心のバランス型投資信託を月1,000円だけ試してみましょう。' }
           ]
         },
         methods: [
@@ -1429,13 +1438,13 @@
         tagline: '「難しいことはプロにおまかせ！信頼できる仕組みで家族や未来の安心をゆっくり育てる」',
         topConclusion: {
           icon: '🌻',
-          title: 'まずは「バランス型の投資信託（つみたて投資）」がいちばんおすすめです！',
-          summary: '1つの商品を買うだけで世界中の株や債券にプロがバランスよく分けて投資してくれるため、難しい勉強をしなくても、安心して長くコツコツ育てられます。',
-          highlightRow: 'trust',
+          title: 'まずは「債券と株式を混ぜたバランス型の投資信託」がいちばんおすすめ！',
+          summary: '1つの商品を買うだけで世界中の「債券」と「株式」にプロがバランスよく分けて投資してくれるため、難しい勉強をしなくても安心して長くコツコツ育てられます。',
+          highlightRow: 'bond',
           bullets: [
+            { label: '債券入りで値動きが穏やか', text: '値動きの大きい株式だけでなく、穏やかな「債券」が半分入っている投資信託ならハラハラしにくいです。' },
             { label: 'プロに全部おまかせ', text: '自分でニュースを見て売り買いしなくても、専門家が資産のバランスを自動調整してくれます。' },
-            { label: '値動きがマイルドで安心', text: '株だけでなく値動きの穏やかな債券も入っている「バランス型」ならハラハラしにくいです。' },
-            { label: '月1,000円〜から始められる', text: '新NISAのつみたて投資枠を使えば、無理のない金額で自動引き落としができます。' }
+            { label: '国債との組み合わせも◎', text: 'より安心感を高めたいときは、元本保証の「個人向け国債」と半分ずつ持つとさらに盤石です。' }
           ]
         },
         methods: [
@@ -1478,12 +1487,12 @@
         tagline: '「周りと比べず、自分の心地よい歩幅で一生モノの安心をゆっくり育てる」',
         topConclusion: {
           icon: '🐢',
-          title: '「投資信託のほったらかし自動積立（月1,000円〜）」がいちばんおすすめ！',
-          summary: '周りと比べず自分のペースを大切にできるあなたには、最初の1回だけ自動積立を設定して、あとは毎日画面を見ずに何年もほったらかしにできる投資信託がぴったりです。',
-          highlightRow: 'trust',
+          title: '「国債（個人向け国債）」＆「投資信託のほったらかし積立」がおすすめ！',
+          summary: '周りと比べず自分のペースを大切にできるあなたには、元本保証で安心の「国債」と、最初の1回だけ設定して何年もほったらかしにできる「投資信託」がぴったりです。',
+          highlightRow: 'govbond',
           bullets: [
-            { label: '最初の設定だけで完了', text: '毎月決まった日に自動で引き落とされるので、毎日の管理や勉強は一切いりません。' },
-            { label: '広く分散して安心感◎', text: '世界中の会社にまとめて投資する投資信託なら、のんびり長く持ち続けられます。' },
+            { label: '国債なら10年間ほったらかしOK', text: '「個人向け国債（変動10年）」は、一度買えば金利も自動調整され、満期まで完全放置で安心です。' },
+            { label: '投資信託も最初の設定だけ', text: '毎月決まった日に自動で引き落とされる投資信託なら、毎日の管理や勉強は一切いりません。' },
             { label: '忘れるくらいの金額でOK', text: '月1,000円〜3,000円など、普段の生活が1ミリも変わらない金額から始められます。' }
           ]
         },
@@ -1527,13 +1536,13 @@
         tagline: '「まずは現金を減らさない安全な方法でスタート！お得を楽しみながら感覚をつかむ」',
         topConclusion: {
           icon: '✨',
-          title: 'まずは現金が減らない「ポイント運用」から始めるのがいちばんおすすめ！',
-          summary: '「大切なお金が減ったらどうしよう…」と不安になりやすいはじめてさんには、普段のお買い物ポイントを使って値動きを体験できる「ポイント運用」が安心感バツグンです。',
-          highlightRow: 'point',
+          title: 'まずは「国債（個人向け国債）」＆「債券中心の投資信託」がおすすめ！',
+          summary: '「大切なお金が減ったらどうしよう…」と不安になりやすいはじめてさんには、国が元本を守る「国債」や、値動きが穏やかな「債券」を中心にした投資信託が安心感バツグンです。',
+          highlightRow: 'govbond',
           bullets: [
-            { label: '現金を1円も使わない', text: '楽天・PayPay・Vポイントなど、お買い物で貯まったポイントだけで練習できます。' },
-            { label: '100ポイントからすぐできる', text: '口座開設などの難しい手続きなしで、いつものポイントアプリから1分で始められます。' },
-            { label: '慣れたら優待や投資信託へ', text: '値動きの感覚がつかめたら、身近なお店の株主優待や少額の投資信託へ進みましょう。' }
+            { label: '国債なら元本割れゼロの安心感', text: '日本国が発行する「個人向け国債」なら、1万円から買えて元本が減る心配がありません。' },
+            { label: '債券中心の投資信託で練習', text: '値動きの穏やかな「債券」を多く含む投資信託なら、ポイントや月1,000円から安心して値動きに慣れられます。' },
+            { label: '慣れてきたら株式優待も', text: '投資の感覚がつかめたら、身近なお店の優待がもらえる株式を少額で楽しむのもおすすめです。' }
           ]
         },
         methods: [
@@ -1576,13 +1585,13 @@
         tagline: '「誰にも縛られず、日常のお買い物ついでに気ままにコツコツ未来の貯金を作る」',
         topConclusion: {
           icon: '🐾',
-          title: '「おつり自動投資アプリ」＆「ポイント運用」がいちばんおすすめ！',
-          summary: '難しいルールや計画に縛られず気ままに暮らしたいあなたには、普段の買い物のついでに自動で貯まって運用される「おつり投資」や「ポイント運用」がストレスなく続きます。',
-          highlightRow: 'point',
+          title: '「債券・株式に分散する投資信託（おつり・ポイント積立）」がおすすめ！',
+          summary: '難しいルールや計画に縛られず気ままに暮らしたいあなたには、買い物のついでに自動で貯まって世界中の債券や株式に分散される「投資信託」がストレスなく続きます。',
+          highlightRow: 'bond',
           bullets: [
-            { label: '買い物のついでに自動積立', text: 'キャッシュレス決済の端数（おつり）が自動で投資信託に回るので手間いらずです。' },
-            { label: 'いつでも使えるポイント運用', text: 'ポイント運用なら「何年間も解約できない」といった縛りがなく、好きなときに使えます。' },
-            { label: 'プロにおまかせで安心', text: '少額からでも中身は世界中の資産に分散されているので、難しい勉強は必要ありません。' }
+            { label: '買い物のついでに自動積立', text: 'キャッシュレス決済の端数（おつり）やポイントが自動で投資信託に回るので手間いらずです。' },
+            { label: '債券と株式にプロが自動分散', text: '少額からでも中身は世界中の債券や株式に分散されているので、難しい勉強は必要ありません。' },
+            { label: '国債と合わせてさらに安心', text: 'まとまった貯金は「個人向け国債」に預けておけば、毎日を気ままに楽しめます。' }
           ]
         },
         methods: [
@@ -1886,8 +1895,8 @@
           </div>
         `).join('');
 
-        // 比較表のハイライト更新
-        ['trust', 'dividend', 'point', 'robo'].forEach(key => {
+        // 比較表のハイライト更新（国債・株式・債券・投資信託）
+        ['govbond', 'stock', 'bond', 'trust'].forEach(key => {
           const row = document.getElementById(`compare-row-${key}`);
           const badge = document.getElementById(`badge-row-${key}`);
           if (row && badge) {
